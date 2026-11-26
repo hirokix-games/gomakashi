@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ごまかし書き</title>
+<meta name="description" content="部長の書き間違いを、消せないペンで書き足してごまかすゲーム。掛け線と注射も駆使して、部長の失敗をなんとかごまかそう。">
+<!-- SNSでリンクを貼ったときの表示。公開URLが決まったら、下の2か所の https://YOUR-NAME.github.io/gomakashi/ を書き換える -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ごまかし書き">
+<meta property="og:description" content="部長の書き間違いを、書き足してごまかせ。読める？ 読めない？">
+<meta property="og:url" content="https://YOUR-NAME.github.io/gomakashi/">
+<meta property="og:image" content="https://YOUR-NAME.github.io/gomakashi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="ごまかし書き">
+<meta name="theme-color" content="#cfd8dc">
+<style>
+/* 会社の申請書。壁は青みグレー、主役はクリップで留めた申請書と黒インク、赤は部長の判子。上から「無茶振り→板→道具→査定」の1カラム。 */
+:root{
+  color-scheme: light;
+  --wall:#cfd8dc;
+  --wall-deep:#90a4ae;
+  --board:#fdfefe;
+  --ink:#1c2226;
+  --red:#d8322a;
+  --blue:#1f5fbf;
+  --tray:#aeb9bf;
+  --paper:#fbf8ee;
+  --rule:#8d7a57;
+  --muted:#55636b;
+  --display:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wall);color:var(--ink);font-family:var(--body);font-weight:500;line-height:1.6;-webkit-text-size-adjust:100%;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+main{max-width:760px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:14px}
+.lead{margin:0;font-size:14px;color:#3d4a52}
+
+/* 無茶振りカード */
+.order{position:relative;margin-top:6px;background:var(--board);border-radius:6px;padding:16px 12px 12px;display:grid;gap:12px;border-top:6px solid var(--blue)}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.slot .col{display:grid;gap:4px;min-width:0}
+.slot small{font-size:12px;color:var(--muted);white-space:nowrap}
+.reel{background:var(--ink);color:#fff;border-radius:8px;height:60px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:clamp(18px,5.6vw,30px);white-space:nowrap;padding:0 6px;
+  box-shadow:inset 0 10px 10px -8px rgba(0,0,0,.7),inset 0 -10px 10px -8px rgba(0,0,0,.7)}
+.reel span{display:block}
+.reel.done{background:#2b3439}
+#reelW.done span{text-decoration:line-through wavy var(--red) 2px}
+.arrow{font-family:var(--display);font-size:22px;color:var(--muted)}
+.meta{position:absolute;top:-14px;right:10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.meta .muchado{display:flex;align-items:center;gap:4px;background:var(--board);border:2px solid var(--blue);border-radius:999px;padding:0 10px;height:26px}
+.stars{font-size:15px;letter-spacing:1px;color:#cfd6d9}
+.stars b{color:var(--red);font-weight:400}
+.legend{background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:0 10px;height:26px;display:flex;align-items:center}
+.legend[hidden]{display:none}
+.boss{display:flex;gap:10px;align-items:flex-start}
+.face{position:relative;flex:0 0 50px;height:50px;font-family:var(--display)}
+.face img{display:block;width:50px;height:50px}
+.face::after{content:"部長";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--ink);color:#fff;
+  font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;white-space:nowrap}
+.bubble{position:relative;flex:1;margin:0;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-family:var(--display);font-size:17px;line-height:1.4;background:var(--board);min-height:46px}
+.bubble::before{content:"";position:absolute;left:-9px;top:14px;border:8px solid transparent;border-right-color:var(--ink);border-left:0}
+.bubble::after{content:"";position:absolute;left:-6px;top:15px;border:7px solid transparent;border-right-color:var(--board);border-left:0}
+.bubble em{font-style:normal;color:var(--red)}
+
+/* 板 */
+.frame{position:relative;background:var(--paper);outline:1px solid #ddd3ba;border-radius:3px;
+  box-shadow:3px 3px 0 #efe8d4,6px 6px 0 #e3dac1,0 12px 20px rgba(40,60,70,.22);padding:12px 10px 10px;
+  display:flex;flex-direction:column;align-items:center}
+.frame::before{content:"";position:absolute;left:50%;top:-10px;width:76px;height:18px;margin-left:-38px;border-radius:5px;pointer-events:none;z-index:2; /* クリップ */
+  background:linear-gradient(#7a8288,#3c4347);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 2px 3px rgba(0,0,0,.25)}
+.dochead{align-self:stretch;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:0 2px 4px;margin-bottom:6px;border-bottom:2px solid var(--rule)}
+.docl{display:grid;line-height:1.25}
+.docl b{font-family:var(--display);font-size:17px;letter-spacing:.4em;color:#3b3326}
+.docl small{font-size:9px;color:#8a6d3b}
+.inkan{display:flex;border:1px solid var(--rule);background:var(--paper)}
+.inkan span{display:grid;grid-template-rows:11px 27px;width:31px;border-left:1px solid var(--rule);text-align:center}
+.inkan span:first-child{border-left:0}
+.inkan em{font-style:normal;font-size:8px;line-height:11px;border-bottom:1px solid var(--rule);color:#5c4d33;background:#f1e9d4}
+.inkan i{position:relative;display:block}
+.inkan i.stamp::after{content:attr(data-t);position:absolute;left:2px;top:2px;right:2px;bottom:2px;border:2px solid var(--red);border-radius:50%;
+  color:var(--red);font-size:8px;font-weight:700;font-style:normal;display:flex;align-items:center;justify-content:center;
+  transform:rotate(-12deg);animation:hanko .38s cubic-bezier(.2,1.5,.4,1) both}
+canvas{display:block;touch-action:none;cursor:crosshair;max-width:100%}
+canvas.locked{cursor:wait}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--board);border:2px solid var(--ink);border-radius:999px;
+  padding:8px 16px;min-height:44px;cursor:pointer}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--board)}
+button.primary{background:var(--red);border-color:var(--red);color:#fff;font-size:18px;padding:10px 26px;margin-left:auto}
+button:disabled{opacity:.4;cursor:default}
+.guides{font-size:14px;flex-wrap:nowrap;gap:6px}
+.guides button{padding:4px 0;min-height:42px;min-width:42px;flex:0 0 auto}
+.guides input[type=range]{flex:1 1 60px;min-width:60px;accent-color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.coach.top{top:calc(12px + env(safe-area-inset-top));bottom:auto}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.hbtns{display:flex;gap:6px}
+#bMute{width:36px;padding:0;font-size:16px}
+header button{padding:4px 12px;min-height:36px;font-size:13px;flex:0 0 auto}
+.ico{width:22px;height:22px;vertical-align:-5px;margin-right:4px}
+/* 注射の演出 */
+.fx{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;display:none;z-index:5}
+.fx.go{display:block}
+.syr{position:absolute;left:0;top:-20px;overflow:visible;transform-origin:0 50%;transform:rotate(-45deg)}
+.fx.flip .syr{transform:rotate(-135deg) scaleY(-1)}
+.fx.go .syr{animation:syrFade 1.4s both}
+.fx.go .body{animation:syrIn 1.4s ease-out both}
+.fx.go .plg{animation:syrPull 1.4s ease-in-out both}
+.syr .ink{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.fx.go .ink{animation:syrInk 1.4s ease-in-out both}
+.chu{position:absolute;left:14px;top:-74px;font-family:var(--display);font-size:28px;color:var(--red);white-space:nowrap;
+  -webkit-text-stroke:5px var(--board);paint-order:stroke fill}
+.fx.flip .chu{left:auto;right:14px}
+.fx.go .chu{animation:chu 1.4s both}
+@keyframes syrFade{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
+@keyframes syrIn{0%{transform:translateX(26px)}20%,100%{transform:none}}
+@keyframes syrPull{0%,25%{transform:none}70%,100%{transform:translateX(14px)}}
+@keyframes syrInk{0%,25%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+@keyframes chu{0%,22%{opacity:0;transform:translateY(8px) scale(.6)}36%{opacity:1;transform:scale(1.15)}46%{transform:scale(1)}82%{opacity:1;transform:translateY(-12px)}100%{opacity:0;transform:translateY(-18px)}}
+/* チュートリアル */
+.title{position:fixed;inset:0;z-index:30;background:var(--wall);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:16px}
+.title[hidden]{display:none}
+.tmenu{display:grid;gap:10px;width:min(100%,320px)}
+.tmenu button{min-height:48px;font-size:17px;margin-left:0}
+.tmenu .sub{min-height:38px;font-size:14px}
+.tmenu button[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:35;background:var(--wall);display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet[hidden]{display:none}
+.sheet>*{width:min(100%,400px)}
+.sheet h2{margin:0;font-family:var(--display);font-size:24px}
+.sheet label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.sheet input{font:inherit;font-size:20px;padding:8px 12px;min-height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--board);color:var(--ink);
+  -webkit-user-select:text;user-select:text}
+.perr{margin:0;color:var(--red);font-size:13px;font-weight:700;min-height:1.6em}
+.recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.recent button{min-height:36px;padding:4px 12px;font-size:14px}
+.recent:empty{display:none}
+.tpick{display:flex;gap:8px}
+.tpick button{font-size:13px;padding:4px 12px;min-height:36px}
+.tbtn{font-size:14px;padding:6px 16px;min-height:40px}
+#bSound[hidden]{display:none}
+.tcap{margin:0;font-size:15px;color:#3d4a52}
+
+@keyframes blink{50%{opacity:.25}}
+
+.coach{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(92vw,440px);
+  background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;z-index:20;display:grid;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.coach[hidden]{display:none}
+.coach p{margin:0;font-size:15px;line-height:1.6}
+.coach .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.coach button{border-color:#fff;background:transparent;color:#fff;font-size:14px}
+.coach button.primary{background:var(--red);border-color:var(--red);margin-left:0}
+.coach button[hidden]{display:none}
+.hl{outline:3px solid var(--red)!important;outline-offset:4px;animation:hl 1.2s ease-in-out infinite}
+@keyframes hl{50%{outline-color:transparent}}
+@media (prefers-reduced-motion: reduce){.hl{animation:none}}
+label.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px}
+
+/* 査定 */
+.result{position:fixed;inset:0;z-index:25;background:var(--wall);display:flex;flex-direction:column;align-items:center;
+  gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom))}
+.result[hidden]{display:none}
+.result>*{width:min(100%,460px);flex:0 0 auto}
+.result .boss{position:relative}
+.result .bubble{padding-right:64px}
+.hanko{position:absolute;right:4px;top:50%;width:64px;height:64px;margin-top:-32px;border:3px solid var(--red);border-radius:50%;
+  box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--red);color:var(--red);background:rgba(253,254,254,.75);
+  font-family:var(--display);font-weight:700;font-size:19px;line-height:1.05;text-align:center;display:flex;align-items:center;justify-content:center;
+  transform:rotate(-14deg);opacity:0;pointer-events:none}
+.hanko.small{font-size:14px}
+.hanko.go{animation:hanko .38s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes hanko{0%{opacity:0;transform:rotate(-14deg) scale(2.4)}100%{opacity:.95;transform:rotate(-14deg) scale(1)}}
+@media (prefers-reduced-motion: reduce){.hanko.go{animation:none;opacity:.95}}
+.rnote{margin:0;font-size:13px;font-weight:700;text-align:center}
+.rnote:empty{display:none}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rbtns button{min-height:42px;padding:6px 14px;margin-left:0}
+.note{font-size:12px;color:#3d4a52;margin:0}
+.note:empty{display:none}
+.sel{-webkit-user-select:text;user-select:text;word-break:break-all}
+.mine{margin:0;font-weight:700;font-size:15px}
+.mine:empty{display:none}
+.result .shareimg{flex:1 1 0;min-height:0;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(40,60,70,.3));
+  -webkit-touch-callout:default}
+.coach .ex{display:grid;gap:8px}
+.coach .ex button{background:#fff;color:var(--ink);border-color:#fff;font-size:15px;text-align:left}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="lead">部長の失敗をなんとかごまかそう🖊️</p>
+    <div class="hbtns"><button id="bMenu">メニュー</button><button id="bMute" aria-label="音を消す">🔊</button></div>
+  </header>
+
+  <section class="order" aria-label="今回の無茶振り">
+    <div class="meta">
+      <span class="muchado"><span>無茶度</span><span class="stars" id="stars" aria-label="無茶度 判定中">★★★★★</span></span>
+      <span class="legend" id="tutChip" hidden></span>
+      <span class="legend" id="dayChip" hidden></span>
+    </div>
+    <div class="slot">
+      <div class="col"><div class="reel" id="reelW" aria-label="書いてしまった"><span>？</span></div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="col"><div class="reel" id="reelT" aria-label="書くはずだった"><span>？</span></div></div>
+    </div>
+    <div class="boss">
+      <div class="face" aria-hidden="true"></div>
+      <p class="bubble" id="order" aria-live="polite">ちょっといい？</p>
+    </div>
+  </section>
+
+  <div class="frame" id="frame">
+    <div class="dochead" aria-hidden="true">
+      <div class="docl"><b>申請書</b><small>※修正液・修正テープ使用不可</small></div>
+      <div class="inkan"><span><em>課長</em><i></i></span><span><em>部長</em><i id="inkanBu"></i></span></div>
+    </div>
+    <canvas id="cv" aria-label="申請書の記入欄。指やマウスで書き足せます"></canvas>
+    <div class="fx" id="fx" aria-hidden="true">
+      <svg class="syr" viewBox="0 0 140 40" width="140" height="40">
+        <g class="body" fill="#fff" stroke="#1c2226" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <line x1="0" y1="20" x2="30" y2="20"/>
+          <rect x="30" y="13" width="12" height="14"/>
+          <g class="plg"><rect x="100" y="15" width="22" height="10"/><rect x="120" y="3" width="8" height="34" rx="3"/></g>
+          <rect x="42" y="6" width="58" height="28"/>
+          <rect class="ink" x="46" y="10" width="50" height="20" fill="#3d464c" stroke="none"/>
+          <line x1="56" y1="6" x2="56" y2="16"/><line x1="66" y1="6" x2="66" y2="16"/><line x1="76" y1="6" x2="76" y2="16"/><line x1="86" y1="6" x2="86" y2="16"/>
+          <rect x="98" y="0" width="7" height="40" rx="3"/>
+        </g>
+      </svg>
+      <span class="chu">ちゅ〜</span>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button id="bThin" aria-pressed="true">ボールペン</button>
+    <button id="bThick" aria-pressed="false">油性ペン</button>
+    <button id="bUndo">1画もどす</button>
+    <button id="bClear">書き足しを全部消す</button>
+    <button id="bShot" aria-pressed="false"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="36" x2="11" y2="29"/><rect x="11" y="15" width="10" height="20" transform="rotate(45 16 25)"/><line x1="24" y1="10" x2="30" y2="16"/><line x1="27" y1="13" x2="33" y2="7"/><line x1="30" y1="4" x2="36" y2="10"/></g></svg><span>注射</span></button>
+    <label class="chk"><input type="checkbox" id="cGhost"> お手本を赤で重ねる</label>
+    <button id="bScore" class="primary">部長に見せる</button>
+  </div>
+
+  <div class="tools guides" id="guides" role="group" aria-label="掛け線">
+    <span>掛け線</span>
+    <button data-g="h" aria-pressed="false">横</button>
+    <button data-g="v" aria-pressed="false">縦</button>
+    <button data-g="d1" aria-pressed="false" aria-label="斜め（右上がり）">／</button>
+    <button data-g="d2" aria-pressed="false" aria-label="斜め（右下がり）">＼</button>
+    <label for="gGap" class="vh">掛け線の間隔</label><input type="range" id="gGap" min="12" max="40" value="18">
+  </div>
+
+  <section class="result" id="result" hidden aria-live="polite" aria-label="部長の査定">
+    <div class="boss">
+      <div class="face" aria-hidden="true"></div>
+      <p class="bubble" id="react"></p>
+      <div class="hanko" id="hanko" aria-live="polite"></div>
+    </div>
+    <p class="rnote" id="rNote"></p>
+    <img id="shareImg" class="shareimg" alt="ビフォーアフターの作品画像">
+    <p class="note" id="shareMsg"></p>
+    <div class="rbtns">
+      <button id="bShare">画像を保存・シェア</button>
+      <button id="bReplay">犯行リプレイ</button>
+      <button id="bBack">もう少し直す</button>
+      <button id="bLink">リンクをコピー</button>
+    </div>
+    <div class="rbtns">
+      <button id="bMenuR">メニュー</button>
+      <button id="bAgain">このお題でもう一度</button>
+      <button id="bNext" class="primary">次の無茶振りへ</button>
+    </div>
+    <p class="note" id="rHint"></p>
+  </section>
+
+</main>
+
+<div class="title" id="title" role="dialog" aria-label="ごまかし書き メニュー" hidden>
+  <div class="frame" id="tframe"><canvas id="tcv" aria-label="書き間違いを書き足して、ごまかし書き！にするタイトル"></canvas></div>
+  <button id="bSound" class="tbtn" hidden>🔈 タップで音を出す</button>
+  <p class="tcap">部長の書き間違いを、書き足してごまかせ。</p>
+  <div class="tmenu">
+    <button id="bModeM" class="primary">無茶振りモード</button>
+    <button id="bDailyT">今日のお題</button>
+    <button id="bModeC">お題指定モード</button>
+    <button id="bHelpT" class="sub">あそびかた</button>
+    <button id="bBgm" class="sub">BGM：オン</button>
+    <button id="bTBack" class="sub" hidden>ゲームにもどる</button>
+  </div>
+</div>
+<section class="sheet" id="picker" role="dialog" aria-label="お題指定モード" hidden>
+  <h2>お題指定モード</h2>
+  <p class="note">無茶振りでやり直したいお題や、SNSで見かけたお題に挑戦できます。同じ文字数で、6文字まで。</p>
+  <label for="iW">書いてしまった<input id="iW" type="text" maxlength="6" autocomplete="off" placeholder="例：大"></label>
+  <label for="iT">書くはずだった<input id="iT" type="text" maxlength="6" autocomplete="off" placeholder="例：犬"></label>
+  <p class="perr" id="pErr" aria-live="polite"></p>
+  <div class="recent" id="pRecent"></div>
+  <div class="rbtns"><button id="pCancel">もどる</button><button id="pGo" class="primary">このお題で挑戦</button></div>
+</section>
+<div class="coach" id="excuse" role="dialog" aria-label="自己評価" hidden>
+  <p>部長に見せる前に、自己評価は？</p>
+  <div class="ex">
+    <button data-ex="0">完璧</button>
+    <button data-ex="1">まあまあ</button>
+    <button data-ex="2">無理がある</button>
+  </div>
+  <div class="row"><button id="exCancel">やっぱりもう少し直す</button></div>
+</div>
+<div class="coach" id="coach" role="dialog" aria-live="polite" hidden>
+  <p id="coachText"></p>
+  <div class="row"><button id="coachSkip">チュートリアルを飛ばす</button><button id="coachOk" class="primary">OK</button></div>
+</div>
+<script>
+(function(){
+"use strict";
+var DICT={"1": ["大", "犬", "太", "天", "夫", "木", "本", "末", "未", "休", "体", "日", "目", "白", "百", "旧", "田", "由", "甲", "申", "口", "回", "品", "人", "入", "八", "火", "炎", "土", "士", "王", "玉", "主", "全", "十", "千", "干", "午", "牛", "半", "平", "米", "来", "中", "虫", "川", "州", "山", "出", "小", "少", "水", "氷", "永", "力", "刀", "万", "方", "一", "二", "三", "石", "右", "左", "友", "有", "丸", "九", "光", "先", "生", "年", "円", "内", "肉", "用", "月", "角", "自", "首", "毛", "手", "才", "寸", "村", "町", "男", "女", "子", "字", "学", "宇", "空", "穴", "夕", "名", "多", "外", "林", "森", "早", "草", "星", "明", "岩", "も", "ま", "ね", "わ", "れ", "ぬ", "め", "あ", "お", "す", "む", "る", "ろ", "は", "ほ", "け", "い", "こ", "に", "た", "な", "ら", "う", "つ", "さ", "ち", "ゆ", "ア", "マ", "ム", "ヌ", "ス", "ク", "タ", "ワ", "ウ", "フ", "ノ", "ソ", "ン", "シ", "ツ", "ロ", "コ", "ユ", "ヨ", "エ", "カ", "ガ"], "2": ["社長", "部長", "上司", "定時", "有休", "名刺", "時計", "出張", "給料", "会社", "東京", "大阪", "京都", "九州", "四国", "富士", "学校", "先生", "給食", "天才", "平和", "友達", "家族", "牛丼", "白米", "天丼", "大根", "人参", "元気", "正月", "火事", "太陽", "寿司", "田中", "山田", "中田", "川口", "大木", "小林", "林田", "本田", "石川", "上田", "下山", "木村", "中村", "吉田", "山本", "小川", "古川", "竹田", "西田", "北川", "前田", "本気", "土日", "千円", "万円", "ねこ", "いぬ", "くま", "さる", "とり", "うし", "カメ", "ガム", "パン", "ハム", "ピザ", "メモ", "すし", "そば", "あめ", "ゆき", "そら", "うみ", "やま", "はな", "ネタ", "ミス", "ボス", "タコ", "イカ", "エビ", "カニ", "サバ"], "3": ["うどん", "みかん", "りんご", "バナナ", "メロン", "トマト", "キムチ", "カレー", "ピアノ", "ギター", "テレビ", "ラジオ", "ゴリラ", "パンダ", "キリン", "コアラ", "ラクダ", "たぬき", "きつね", "うさぎ", "ひつじ", "おでん", "すいか", "いちご", "ぶどう", "もやし", "ごぼう", "パスタ", "ビール", "北海道", "名古屋", "鹿児島", "東京都", "大阪府", "京都府", "富士山", "日本人", "会社員", "社長室", "自転車", "天津飯", "お弁当", "唐揚げ", "山田家", "田中家"], "4": ["一石二鳥", "七転八倒", "十人十色", "一期一会", "右往左往", "以心伝心", "弱肉強食", "一日一善", "千差万別", "三日坊主", "有言実行", "一心同体", "五分五分", "天下一品", "全力投球", "本末転倒", "起死回生", "部長代理", "定時退社", "休日出勤", "目玉焼き", "生ビール", "山田さん", "田中さん", "ラーメン", "ライオン", "にわとり", "かぼちゃ", "カタログ", "ステーキ", "コーヒー"]};
+var FONT='"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif';
+var REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ORDERS=["やばっ…{t}と書こうとして{w}って書いちゃった！！直しといて！"];
+
+var SUCK_R=0.08; // 注射で吸える範囲（マスに対する半径。犬の点くらい）
+var cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+var S={w:[],t:[],n:1,perRow:1,rows:1,cell:100,dpr:1,strokes:[],cur:null,pen:0.045,jit:[],
+       locked:true,showWrong:false,stars:0,daily:null,final:false,rp:null};
+var baseS=document.createElement("canvas"); // 採点用：吸った部分を抜いた間違い書き
+var base=document.createElement("canvas"), comp=document.createElement("canvas"), tgt=document.createElement("canvas");
+var ghost=document.getElementById("cGhost");
+var $=function(id){return document.getElementById(id);};
+
+function chars(s){return Array.from((s||"").replace(/\s/g,""));}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* ---- 板の描画 ---- */
+function layout(){
+  var frame=cv.parentElement, avail=Math.max(200,frame.clientWidth-20);
+  var n=S.n, per;
+  if(avail>=560) per=Math.min(n,6);
+  else per = n<=3 ? n : (n<=6 ? Math.ceil(n/2) : 4);
+  var cell=Math.floor(Math.min(avail/per,140));
+  S.perRow=per; S.rows=Math.ceil(n/per); S.cell=cell;
+  S.dpr=Math.min(window.devicePixelRatio||1,3);
+  var W=per*cell,H=S.rows*cell;
+  [cv,base,baseS,comp,tgt].forEach(function(c){c.width=Math.round(W*S.dpr);c.height=Math.round(H*S.dpr);});
+  cv.style.width=W+"px"; cv.style.height=H+"px";
+  paintBase();
+  drawGlyphs(tgt,S.t,false,"#d8322a");
+  render();
+}
+function cellXY(i){return {x:(i%S.perRow)*S.cell,y:Math.floor(i/S.perRow)*S.cell};}
+function drawGlyphs(c,arr,jitter,color){
+  var g=c.getContext("2d"); g.setTransform(S.dpr,0,0,S.dpr,0,0);
+  g.clearRect(0,0,c.width,c.height);
+  g.fillStyle=color; g.textAlign="center"; g.textBaseline="middle";
+  g.font=Math.round(S.cell*0.78)+"px "+FONT;
+  for(var i=0;i<arr.length;i++){
+    var p=cellXY(i), j=jitter?S.jit[i]:[0,0,0];
+    g.save();
+    g.translate(p.x+S.cell/2+j[0]*S.cell,p.y+S.cell*0.52+j[1]*S.cell);
+    g.rotate(j[2]);
+    g.fillText(arr[i],0,0);
+    g.restore();
+  }
+}
+// 吸った跡：表示用は灰色に塗り替え、採点用は抜く
+function applySuck(c,cut){
+  if(!S.suck||S.suck.r<=0) return;
+  var g=c.getContext("2d"); g.setTransform(S.dpr,0,0,S.dpr,0,0);
+  g.save(); g.globalCompositeOperation=cut?"destination-out":"source-atop";
+  g.fillStyle="#b4bcc0"; g.beginPath(); g.arc(S.suck.x*S.cell,S.suck.y*S.cell,S.suck.r*S.cell,0,Math.PI*2); g.fill(); g.restore();
+}
+function paintBase(){
+  drawGlyphs(base,S.w,true,"#1c2226"); applySuck(base,false);
+  drawGlyphs(baseS,S.w,true,"#1c2226"); applySuck(baseS,true);
+}
+// マーカーのかすれ：インクに小さな抜けを入れる（見た目だけ。採点用の絵には入れない）
+var KASURE=(function(){
+  var c=document.createElement("canvas"); c.width=c.height=160; var g=c.getContext("2d"), r=seeded("kasure");
+  for(var i=0;i<380;i++){ g.fillStyle="rgba(0,0,0,"+(0.2+r()*0.45).toFixed(2)+")"; var w=1+r()*2.6, h=0.5+r()*1.1;
+    g.save(); g.translate(r()*160,r()*160); g.rotate(r()*Math.PI); g.fillRect(-w/2,-h/2,w,h); g.restore(); }
+  return c;
+})();
+function kasure(x){
+  x.save(); x.setTransform(S.dpr,0,0,S.dpr,0,0); x.globalCompositeOperation="destination-out";
+  x.fillStyle=x.createPattern(KASURE,"repeat"); x.fillRect(0,0,S.perRow*S.cell,S.rows*S.cell); x.restore();
+}
+function drawStrokes(g){
+  g.setTransform(S.dpr,0,0,S.dpr,0,0);
+  g.strokeStyle="#1c2226"; g.fillStyle="#1c2226"; g.lineCap="round"; g.lineJoin="round";
+  var all=S.cur?S.strokes.concat([S.cur]):S.strokes;
+  all.forEach(function(st){
+    var c=S.cell, pts=st.p;
+    g.lineWidth=st.w*c;
+    if(pts.length===1){g.beginPath();g.arc(pts[0][0]*c,pts[0][1]*c,st.w*c/2,0,Math.PI*2);g.fill();return;}
+    g.beginPath(); g.moveTo(pts[0][0]*c,pts[0][1]*c);
+    for(var i=1;i<pts.length;i++) g.lineTo(pts[i][0]*c,pts[i][1]*c);
+    g.stroke();
+  });
+}
+function render(){
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.setTransform(S.dpr,0,0,S.dpr,0,0);
+  ctx.strokeStyle="#c9b994"; ctx.lineWidth=1.5; ctx.setLineDash([]); // 申請書の1文字ずつの記入枠
+  for(var i=0;i<S.n;i++){var p=cellXY(i);ctx.strokeRect(p.x+2.5,p.y+2.5,S.cell-5,S.cell-5);}
+  var rp=S.rp, ms=rp?performance.now()-rp.t0:0;
+  if(!rp||!rp.g||ms>=rp.g.at) drawGuides(ctx);
+  ctx.setTransform(1,0,0,1,0,0);
+  if(S.showWrong) ctx.drawImage(base,0,0);
+  if(rp) drawReplayStrokes(ctx,ms); else drawStrokes(ctx);
+  kasure(ctx);
+  if(ghost.checked&&!S.locked&&!rp){
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.globalAlpha=0.42; ctx.drawImage(tgt,0,0); ctx.globalAlpha=1;
+  }
+}
+
+// 掛け線：背景として描くだけで、採点には含めない
+var GUIDE_COLOR="#3d4448"; // 掛け線の色（インクより少しだけ灰色寄り）
+var GUIDE_W=0.06; // 掛け線の太さ（マスに対する割合。間違い書きのインクに近い太さ）
+var GUIDE={h:false,v:false,d1:false,d2:false,gap:0.18};
+function drawGuides(x){
+  x=x||ctx;
+  var W=S.perRow*S.cell, H=S.rows*S.cell, g=GUIDE.gap*S.cell, c;
+  x.setTransform(S.dpr,0,0,S.dpr,0,0);
+  x.strokeStyle=GUIDE_COLOR; x.lineWidth=Math.max(2,S.cell*GUIDE_W); x.beginPath();
+  if(GUIDE.h) for(c=g/2;c<H;c+=g){x.moveTo(0,c);x.lineTo(W,c);}
+  if(GUIDE.v) for(c=g/2;c<W;c+=g){x.moveTo(c,0);x.lineTo(c,H);}
+  if(GUIDE.d1) for(c=0;c<W+H;c+=g*Math.SQRT2){x.moveTo(c,0);x.lineTo(c-H,H);}
+  if(GUIDE.d2) for(c=-H;c<W;c+=g*Math.SQRT2){x.moveTo(c,0);x.lineTo(c+H,H);}
+  x.stroke();
+}
+// 1つのお題で使える掛け線は1種類だけ。部長に見せるまでは変更できる
+var gBtns=document.querySelectorAll("[data-g]"), gGap=document.getElementById("gGap");
+function setGuide(k){
+  ["h","v","d1","d2"].forEach(function(x){GUIDE[x]=(x===k);}); if(k) S.guideT=performance.now();
+  Array.prototype.forEach.call(gBtns,function(b){b.setAttribute("aria-pressed",GUIDE[b.getAttribute("data-g")]?"true":"false");});
+  render();
+}
+function lockGuides(on){ Array.prototype.forEach.call(gBtns,function(b){b.disabled=on;}); gGap.disabled=on; }
+Array.prototype.forEach.call(gBtns,function(b){
+  b.addEventListener("click",function(){ var k=b.getAttribute("data-g"); setGuide(GUIDE[k]?null:k); if(GUIDE[k]) sfx.zat(); });
+});
+gGap.addEventListener("input",function(e){GUIDE.gap=e.target.value/100;render();});
+
+/* ---- 入力 ---- */
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/S.cell,(e.clientY-r.top)/S.cell];}
+cv.addEventListener("pointerdown",function(e){
+  if(S.locked||S.anim||S.final) return;
+  e.preventDefault();
+  if(S.shotArmed){ suck(pos(e)); return; }
+  try{cv.setPointerCapture(e.pointerId);}catch(_){}
+  S.cur={w:S.pen,p:[pos(e)],ts:[performance.now()]}; sfx.pen(); render();
+});
+cv.addEventListener("pointermove",function(e){
+  if(!S.cur) return; e.preventDefault();
+  var evs=e.getCoalescedEvents?e.getCoalescedEvents():[e]; if(!evs.length) evs=[e];
+  evs.forEach(function(ev){S.cur.p.push(pos(ev));S.cur.ts.push(performance.now());});
+  render();
+});
+function endStroke(){ if(S.cur){S.strokes.push(S.cur);S.cur=null;render();} }
+["selectstart","contextmenu"].forEach(function(t){document.addEventListener(t,function(e){
+  if(e.target&&e.target.closest&&e.target.closest("input,.sel")) return; e.preventDefault();});});
+cv.addEventListener("touchstart",function(e){e.preventDefault();},{passive:false});
+cv.addEventListener("pointerup",endStroke);
+cv.addEventListener("pointercancel",endStroke);
+
+/* ---- 形の比較（採点と抽選で共用） ---- */
+var N=64, tmp=document.createElement("canvas"); tmp.width=N; tmp.height=N;
+var tctx=tmp.getContext("2d",{willReadFrequently:true});
+function readMask(){
+  var a=tctx.getImageData(0,0,N,N).data, m=new Uint8Array(N*N), c=0;
+  for(var k=0;k<N*N;k++){ if(a[k*4+3]>90){m[k]=1;c++;} }
+  return {m:m,count:c};
+}
+function mask(src,i){
+  var p=cellXY(i), d=S.dpr;
+  tctx.clearRect(0,0,N,N);
+  tctx.imageSmoothingEnabled=true; tctx.imageSmoothingQuality="high";
+  tctx.drawImage(src,p.x*d,p.y*d,S.cell*d,S.cell*d,0,0,N,N);
+  return readMask();
+}
+function dist(m){
+  var d=new Float32Array(N*N), INF=1e6, R2=Math.SQRT2, x,y,k,v;
+  for(k=0;k<N*N;k++) d[k]=m[k]?0:INF;
+  for(y=0;y<N;y++)for(x=0;x<N;x++){k=y*N+x;v=d[k];
+    if(x>0)v=Math.min(v,d[k-1]+1);
+    if(y>0){v=Math.min(v,d[k-N]+1); if(x>0)v=Math.min(v,d[k-N-1]+R2); if(x<N-1)v=Math.min(v,d[k-N+1]+R2);}
+    d[k]=v;}
+  for(y=N-1;y>=0;y--)for(x=N-1;x>=0;x--){k=y*N+x;v=d[k];
+    if(x<N-1)v=Math.min(v,d[k+1]+1);
+    if(y<N-1){v=Math.min(v,d[k+N]+1); if(x<N-1)v=Math.min(v,d[k+N+1]+R2); if(x>0)v=Math.min(v,d[k+N-1]+R2);}
+    d[k]=v;}
+  return d;
+}
+function credit(x){return Math.max(0,Math.min(1,(4-x)/3));}
+function thin(src){ // 線の太さを無視するため、1ピクセル幅の骨組みにする
+  var M=N+2, a=new Uint8Array(M*M), x,y,k,i,changed=true,step,rm,p=new Array(8);
+  for(y=0;y<N;y++)for(x=0;x<N;x++) a[(y+1)*M+x+1]=src[y*N+x];
+  while(changed){
+    changed=false;
+    for(step=0;step<2;step++){
+      rm=[];
+      for(y=1;y<=N;y++)for(x=1;x<=N;x++){
+        k=y*M+x; if(!a[k]) continue;
+        p[0]=a[k-M];p[1]=a[k-M+1];p[2]=a[k+1];p[3]=a[k+M+1];p[4]=a[k+M];p[5]=a[k+M-1];p[6]=a[k-1];p[7]=a[k-M-1];
+        var B=0,A=0; for(i=0;i<8;i++){B+=p[i]; if(!p[i]&&p[(i+1)%8])A++;}
+        if(B<2||B>6||A!==1) continue;
+        if(step===0){ if(p[0]*p[2]*p[4]||p[2]*p[4]*p[6]) continue; }
+        else { if(p[0]*p[2]*p[6]||p[0]*p[4]*p[6]) continue; }
+        rm.push(k);
+      }
+      if(rm.length){changed=true; for(i=0;i<rm.length;i++) a[rm[i]]=0;}
+    }
+  }
+  var out=new Uint8Array(N*N);
+  for(y=0;y<N;y++)for(x=0;x<N;x++) out[y*N+x]=a[(y+1)*M+x+1];
+  return out;
+}
+function points(m){var xs=[],ys=[];for(var k=0;k<N*N;k++)if(m[k]){xs.push(k%N);ys.push((k/N)|0);}return {x:xs,y:ys,n:xs.length};}
+// a:書いた線の骨組み b:お題の骨組み。位置と大きさの多少のずれは許して、いちばん合う置き方を探す。
+// p=書いた線のうちお題に乗っている割合、q=お題のうち書けている割合
+function match(a,b){
+  var pa=points(a), pb=points(b);
+  if(!pa.n||!pb.n) return {f:0,p:0,q:0};
+  var da=dist(a), db=dist(b), cx=0,cy=0,i;
+  for(i=0;i<pa.n;i++){cx+=pa.x[i];cy+=pa.y[i];} cx/=pa.n; cy/=pa.n;
+  var best={f:0,p:0,q:0,sc:1,dx:0,dy:0,cx:cx,cy:cy}, scs=[0.85,1,1.18];
+  for(var s=0;s<3;s++){var sc=scs[s];
+    for(var dy=-8;dy<=8;dy+=2)for(var dx=-8;dx<=8;dx+=2){
+      var p=0,q=0,tx,ty;
+      for(i=0;i<pa.n;i++){
+        tx=Math.round((pa.x[i]-cx)*sc+cx+dx); ty=Math.round((pa.y[i]-cy)*sc+cy+dy);
+        if(tx>=0&&tx<N&&ty>=0&&ty<N) p+=credit(db[ty*N+tx]);
+      }
+      for(i=0;i<pb.n;i++){
+        tx=Math.round((pb.x[i]-dx-cx)/sc+cx); ty=Math.round((pb.y[i]-dy-cy)/sc+cy);
+        if(tx>=0&&tx<N&&ty>=0&&ty<N) q+=credit(da[ty*N+tx]*sc);
+      }
+      p/=pa.n; q/=pb.n;
+      var f=(p+q)>0?2*p*q/(p+q):0;
+      if(f>best.f) best={f:f,p:p,q:q,sc:sc,dx:dx,dy:dy,cx:cx,cy:cy};
+    }
+  }
+  return best;
+}
+function toScore(f){return Math.round(Math.max(0,Math.min(1,(f*100-45)/40))*100);}
+// 部品ごとの採点：点のような小さな部品も、丸ごと足りない・丸ごと余っていたら減点する
+var PART_CHECK=true, PART_MISS=25, PART_EXTRA=20;
+function comps(sk){ // 骨組みを、つながった部品ごとに分ける（3ピクセル未満のかけらは無視）
+  var lab=new Uint8Array(N*N), out=[], st=[], k, x, y, ox, oy;
+  for(k=0;k<N*N;k++){
+    if(!sk[k]||lab[k]) continue;
+    var c=[]; st.push(k); lab[k]=1;
+    while(st.length){
+      var q=st.pop(); c.push(q); x=q%N; y=(q/N)|0;
+      for(oy=-1;oy<=1;oy++)for(ox=-1;ox<=1;ox++){
+        var nx=x+ox, ny=y+oy; if(nx<0||ny<0||nx>=N||ny>=N) continue;
+        var nk=ny*N+nx; if(sk[nk]&&!lab[nk]){ lab[nk]=1; st.push(nk); }
+      }
+    }
+    if(c.length>=3) out.push(c);
+  }
+  return out;
+}
+function partPenalty(a,b,r){
+  var da=dist(a), db=dist(b), pen=0;
+  comps(b).forEach(function(c){ // お題の部品が、書いた線のどこにも無い
+    var q=0; c.forEach(function(k){ var tx=Math.round((k%N-r.dx-r.cx)/r.sc+r.cx), ty=Math.round(((k/N|0)-r.dy-r.cy)/r.sc+r.cy);
+      if(tx>=0&&tx<N&&ty>=0&&ty<N) q+=credit(da[ty*N+tx]*r.sc); });
+    if(q/c.length<0.4) pen+=PART_MISS;
+  });
+  comps(a).forEach(function(c){ // 書いた線の部品が、お題のどこにも当てはまらない
+    var p=0; c.forEach(function(k){ var tx=Math.round((k%N-r.cx)*r.sc+r.cx+r.dx), ty=Math.round(((k/N|0)-r.cy)*r.sc+r.cy+r.dy);
+      if(tx>=0&&tx<N&&ty>=0&&ty<N) p+=credit(db[ty*N+tx]); });
+    if(p/c.length<0.3) pen+=PART_EXTRA;
+  });
+  return pen;
+}
+function similarity(A,B){ // A:書いた線 B:お題
+  if(!A.count&&!B.count) return null;
+  if(!A.count||!B.count) return 0;
+  var a=thin(A.m), b=thin(B.m), r=match(a,b), sc=toScore(r.f);
+  if(PART_CHECK&&r.f>0) sc=Math.max(0,sc-partPenalty(a,b,r));
+  return sc;
+}
+function scoreOf(src){
+  var per=[],sum=0,c=0;
+  for(var i=0;i<S.n;i++){
+    var s=similarity(mask(src,i),mask(tgt,i));
+    per.push(s); if(s!==null){sum+=s;c++;}
+  }
+  return {per:per,total:c?Math.round(sum/c):0};
+}
+
+/* ---- 抽選 ---- */
+var G=128, gc=document.createElement("canvas"); gc.width=G; gc.height=G;
+var gctx=gc.getContext("2d",{willReadFrequently:true}), gcache={};
+function glyph(ch){
+  if(gcache[ch]) return gcache[ch];
+  gctx.clearRect(0,0,G,G); gctx.fillStyle="#000"; gctx.textAlign="center"; gctx.textBaseline="middle";
+  gctx.font=Math.round(G*0.78)+"px "+FONT; gctx.fillText(ch,G/2,G*0.52);
+  tctx.clearRect(0,0,N,N); tctx.imageSmoothingEnabled=true; tctx.imageSmoothingQuality="high";
+  tctx.drawImage(gc,0,0,G,G,0,0,N,N);
+  var r=readMask(); r.sk=thin(r.m);
+  return (gcache[ch]=r);
+}
+// 間違いの上にお手本どおり書けた場合でも、余る線が多すぎる組み合わせは「詰み」として外す
+function evaluate(w,t){
+  var W=chars(w),T=chars(t),ps=[],bs=[],i;
+  if(W.length!==T.length||w===t) return null;
+  for(i=0;i<W.length;i++){
+    var gw=glyph(W[i]), gt=glyph(T[i]);
+    if(!gw.count||!gt.count) return null;
+    var u=new Uint8Array(N*N); for(var k=0;k<N*N;k++) u[k]=gw.m[k]|gt.m[k];
+    var r=match(thin(u),gt.sk);
+    ps.push(r.p);
+  }
+  for(i=0;i<W.length;i++) bs.push(toScore(match(glyph(W[i]).sk,glyph(T[i]).sk).f));
+  var avg=function(a){return a.reduce(function(x,y){return x+y;},0)/a.length;};
+  var minP=Math.min.apply(null,ps), avgB=avg(bs);
+  var raw=100-(0.4*avgB+0.6*100*avg(ps));
+  var stars=raw<28?1:raw<38?2:raw<46?3:raw<54?4:5;
+  return {w:w,t:t,minP:minP,avgB:avgB,stars:stars,ok:minP>=0.45&&avgB<85};
+}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function drawPair(){
+  var r=Math.random(), L=r<0.27?1:r<0.62?2:r<0.82?3:4, pool=DICT[L], best=null;
+  for(var tries=0;tries<40;tries++){
+    var w=pick(pool), t=pick(pool), e=evaluate(w,t);
+    if(!e) continue;
+    if(e.ok) return e;
+    if(!best||e.minP>best.minP) best=e;
+  }
+  return best||evaluate("大","犬");
+}
+
+/* ---- スロット演出 ---- */
+var ALL=[].concat(DICT[1],DICT[2],DICT[3],DICT[4]);
+function setReel(el,text,anim){
+  var sp=el.firstElementChild; sp.textContent=text;
+  if(anim&&!REDUCED&&sp.animate) sp.animate([{transform:"translateY(-70%)",opacity:.25},{transform:"none",opacity:1}],{duration:70,easing:"linear"});
+}
+function runReel(el,final,stopAt,done){
+  el.classList.remove("done");
+  var t0=performance.now();
+  (function tick(){
+    var e=performance.now()-t0;
+    if(e>=stopAt){
+      setReel(el,final,false); el.classList.add("done"); sfx.stop();
+      var sp=el.firstElementChild;
+      if(!REDUCED&&sp.animate) sp.animate([{transform:"translateY(-35%)"},{transform:"translateY(8%)"},{transform:"none"}],{duration:260,easing:"ease-out"});
+      done(); return;
+    }
+    setReel(el,pick(ALL),true);
+    setTimeout(tick,45+260*Math.pow(e/stopAt,3));
+  })();
+}
+function setStars(n){
+  var el=$("stars");
+  if(!n){el.innerHTML="★★★★★";el.setAttribute("aria-label","無茶度 判定中");return;}
+  el.innerHTML="<b>"+"★".repeat(n)+"</b>"+"★".repeat(5-n);
+  el.setAttribute("aria-label","無茶度 5段階中"+n);
+}
+function lockUI(on){
+  S.locked=on; cv.classList.toggle("locked",on||S.final);
+  ["bScore","bUndo","bClear","bThin","bThick","cGhost"].forEach(function(id){$(id).disabled=on||S.final;});
+  ["bNext","bShare","bReplay","bMenuR","bAgain","bBack","bLink"].forEach(function(id){$(id).disabled=on;});
+  $("bShot").disabled=on||S.final||S.shotUsed;
+}
+/* ---- 特殊インク吸い注射（1お題1回・最初の間違い書きだけ） ---- */
+function setShotBtn(label,pressed){var b=$("bShot");b.lastChild.textContent=label;b.setAttribute("aria-pressed",pressed?"true":"false");}
+function suck(p){
+  S.shotArmed=false; S.shotUsed=true; S.anim=true;
+  setShotBtn("注射（使用済み）",false); $("bShot").disabled=true;
+  S.suck={x:p[0],y:p[1],r:0}; S.suckT=performance.now();
+  showFx(p); sfx.chu();
+  var t0=performance.now(), D=REDUCED?1:700, delay=REDUCED?0:350;
+  (function step(now){
+    var k=Math.max(0,Math.min(1,(now-t0-delay)/D));
+    S.suck.r=SUCK_R*k; paintBase(); render();
+    if(k<1) requestAnimationFrame(step); else S.anim=false;
+  })(t0);
+}
+function showFx(p){
+  if(REDUCED) return;
+  var fx=$("fx"), cr=cv.getBoundingClientRect(), fr=$("frame").getBoundingClientRect();
+  var x=p[0]*S.cell, y=p[1]*S.cell;
+  fx.style.left=(cr.left-fr.left+x)+"px"; fx.style.top=(cr.top-fr.top+y)+"px";
+  fx.className="fx"; void fx.offsetWidth;
+  fx.className="fx go"+(x>S.perRow*S.cell/2?" flip":"");
+  clearTimeout(showFx.t); showFx.t=setTimeout(function(){fx.className="fx";},1500);
+}
+$("bShot").addEventListener("click",function(){
+  if(S.locked||S.shotUsed) return;
+  S.shotArmed=!S.shotArmed;
+  setShotBtn(S.shotArmed?"吸う場所をタップ":"注射",S.shotArmed);
+});
+/* ---- チュートリアル（本番と同じ流れで、要所だけ説明） ---- */
+var TUT=[
+  {w:"大",t:"犬",target:"frame",msg:"部長の書き間違いに線を書き足して、「犬」に見せかけよう。できたら「部長に見せる」を押してね。"},
+  {w:"王",t:"土",target:"guides",msg:"線が余ってしまうときは、掛け線を引いて紛れさせよう。使える掛け線は1つのお題で1種類だけ。書類の下の「掛け線」で、たとえば「横」を押してみて。"},
+  {w:"犬",t:"大",target:"bShot",msg:"点くらいの小さな線なら、注射で1回だけ吸い出せる。「注射」を押して、点をタップ。吸った跡は灰色で残るよ。"}
+];
+var TUT_KEY="gomakashi-tutorial-done", tut=-1;
+function tutDone(){try{return localStorage.getItem(TUT_KEY)==="1";}catch(e){return false;}}
+function setTutDone(){try{localStorage.setItem(TUT_KEY,"1");}catch(e){}}
+function clearHl(){Array.prototype.forEach.call(document.querySelectorAll(".hl"),function(el){el.classList.remove("hl");});}
+function coach(msg,target){
+  $("coachText").textContent=msg; $("coachSkip").hidden=tut<0; $("coach").hidden=false;
+  clearHl();
+  $("coach").classList.remove("top");
+  if(target){
+    var el=$(target); el.classList.add("hl"); el.scrollIntoView({block:"center",behavior:REDUCED?"auto":"smooth"});
+    var r=el.getBoundingClientRect(); if(r.top+r.height/2>window.innerHeight*0.5) $("coach").classList.add("top");
+  }
+}
+$("coachOk").addEventListener("click",function(){$("coach").hidden=true;});
+$("coachSkip").addEventListener("click",function(){
+  $("coach").hidden=true; tut=-1; setTutDone(); clearHl(); S.firstPending=true;
+  window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"}); newRound();
+});
+function startTutorial(){
+  tut=0; S.daily=null; S.custom=null; $("coach").hidden=true; window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"}); newRound();
+}
+function newRound(){
+  var e;
+  if(tut>=0) e=evaluate(TUT[tut].w,TUT[tut].t)||{w:TUT[tut].w,t:TUT[tut].t,stars:1};
+  else if(S.daily){ var dp=dailyPair(S.daily.d); e=evaluate(dp[0],dp[1])||{w:dp[0],t:dp[1],stars:3}; }
+  else if(S.custom) e=evaluate(S.custom.w,S.custom.t)||{w:S.custom.w,t:S.custom.t,stars:5}; // 詰みでも止めない（無茶度★5）
+  else if(S.firstPending){ S.firstPending=false; e=evaluate(FIRST_PAIR[0],FIRST_PAIR[1])||{w:FIRST_PAIR[0],t:FIRST_PAIR[1],stars:2}; }
+  else e=drawPair();
+  if(tut<0) addRecent(e.w,e.t);
+  S.final=false; S.rp=null; $("inkanBu").className=""; S.guideT=null; S.suckT=null; $("excuse").hidden=true;
+  var chip=S.daily?"今日のお題 #"+S.daily.n:S.custom?"お題指定":"";
+  $("dayChip").hidden=!chip; $("dayChip").textContent=chip;
+  S.suck=null; S.shotUsed=false; S.shotArmed=false; S.anim=false; setShotBtn("注射",false); clearHl();
+  setGuide(null); lockGuides(false);
+  $("tutChip").hidden=tut<0; $("tutChip").textContent="チュートリアル "+(tut+1)+"/"+TUT.length;
+  S.w=chars(e.w); S.t=chars(e.t); S.n=S.w.length;
+  S.strokes=[]; S.cur=null; S.showWrong=false; S.stars=e.stars;
+  var jr=S.daily?seeded(S.daily.d):Math.random; // 今日のお題は、文字の傾きも全員同じ
+  S.jit=[]; for(var i=0;i<S.n;i++) S.jit.push([(jr()-.5)*0.05,(jr()-.5)*0.05,(jr()-.5)*0.14]);
+  ghost.checked=false;
+  $("result").hidden=true; setStars(0);
+  $("order").textContent="ちょっといい？";
+  lockUI(true);
+  layout();
+  var slow=REDUCED?0.2:1;
+  if(S.roll) S.roll.stop(); S.roll=sfx.rollStart(2.3*slow);
+  runReel($("reelW"),e.w,1300*slow,function(){
+    S.showWrong=true; render();
+    if(!REDUCED&&cv.animate) cv.animate([{transform:"scale(1.03)"},{transform:"none"}],{duration:220,easing:"ease-out"});
+  });
+  runReel($("reelT"),e.t,2300*slow,function(){
+    var line=pick(ORDERS);
+    $("order").innerHTML=esc(line).replace("{t}","<em>"+esc(e.t)+"</em>").replace("{w}",esc(e.w));
+    setStars(S.stars); if(S.roll){ S.roll.stop(); S.roll=null; } sfx.shock();
+    lockUI(false); render();
+    S.recT0=performance.now();
+    if(tut>=0) coach(TUT[tut].msg,TUT[tut].target);
+    if(S.daily){ var saved=loadDaily(S.daily.d); if(saved) restoreDaily(saved); }
+  });
+}
+
+// チュートリアルのあとの1問目：「日」に1本足して「白」、「本」の余った横棒は横の掛け線に紛れさせる
+var FIRST_PAIR=["日本","白木"];
+/* ---- 部長の似顔絵（SVG。画面の顔と作品画像の両方で使う） ---- */
+var BOSS_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+
+  '<circle cx="32" cy="32" r="32" fill="#90a4ae"/>'+
+  '<path d="M7 64c2-12 12-17 25-17s23 5 25 17z" fill="#2b3439"/>'+
+  '<path d="M25 47l7 8 7-8z" fill="#fff"/><path d="M30 51l2-2 2 2-1 11h-2z" fill="#d8322a"/>'+
+  '<ellipse cx="15.5" cy="31" rx="3.5" ry="5" fill="#e7bd99"/><ellipse cx="48.5" cy="31" rx="3.5" ry="5" fill="#e7bd99"/>'+
+  '<ellipse cx="32" cy="29" rx="16" ry="18" fill="#f3d2b5"/>'+
+  '<path d="M16.5 30c-.5-7 1.5-11 4-12.5v13z M47.5 30c.5-7-1.5-11-4-12.5v13z" fill="#55636b"/>'+
+  '<path d="M21 15.5c6-3.5 16-3.5 22 .5 M20 18.5c7-3 17-3 24 .5" stroke="#55636b" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+  '<path d="M19 23.5l9 1.8 M45 23.5l-9 1.8" stroke="#55636b" stroke-width="2.2" stroke-linecap="round"/>'+
+  '<rect x="19" y="26.5" width="10" height="7" rx="2" fill="#fff" fill-opacity=".35" stroke="#1c2226" stroke-width="2"/>'+
+  '<rect x="35" y="26.5" width="10" height="7" rx="2" fill="#fff" fill-opacity=".35" stroke="#1c2226" stroke-width="2"/>'+
+  '<path d="M29 29.5h6" stroke="#1c2226" stroke-width="2"/>'+
+  '<circle cx="24" cy="30" r="1.4" fill="#1c2226"/><circle cx="40" cy="30" r="1.4" fill="#1c2226"/>'+
+  '<path d="M27 40q5-2.5 10 0" stroke="#8a4b3a" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+  '</svg>';
+var BOSS_URL="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(BOSS_SVG), BOSS_IMG=new Image();
+BOSS_IMG.src=BOSS_URL;
+Array.prototype.forEach.call(document.querySelectorAll(".face"),function(f){ var i=new Image(); i.src=BOSS_URL; i.alt=""; f.appendChild(i); });
+function hankoText(score){ return score>=75?"承認":score>=60?"保留":"差し\n戻し"; } // 査定の判子
+/* ---- 査定 ---- */
+function reaction(now,gain,t,ex){
+  if(ex===0&&now<60) return "完璧……？ どこが？ これ{t}じゃないよね。";
+  if(ex===2&&now>=75) return "無理ないよ。ちゃんと{t}に見える。";
+  var usedG=GUIDE.h||GUIDE.v||GUIDE.d1||GUIDE.d2, usedK=!!S.suck; // 掛け線・注射を使ったら、部長が手口に気づく
+  if(usedG&&usedK) return now>=60?"罫線に、灰色の跡……手が込んでるね。まあ{t}か。":"罫線と灰色の跡でごまかしても、{t}には見えないよ。";
+  if(usedG) return now>=60?"……最初から罫線だったよね？ うん、{t}だ。":"罫線に紛れさせてもバレてるよ。{t}じゃないよね。";
+  if(usedK) return now>=60?"ん？ ここだけ灰色……まあ{t}だね。":"灰色の跡、なに？ {t}には見えないけど。";
+  if(now>=90) return "うん、ちゃんと{t}って書いてあるね。ありがとう。";
+  if(now>=75) return "……まあ、{t}に見えるか。いいよ。";
+  if(now>=60) return "{t}……だよね？ 字にクセあるね。";
+  if(gain>=15) return "がんばったのは分かる。でもこれ{t}じゃないよね。";
+  return "……これ、何て書いてあるの？";
+}
+function note(now,stars){
+  if(stars>=4&&now>=60) return "無茶度★"+stars+"を通しました。昇進候補です。";
+  if(stars>=4) return "無茶度★"+stars+"。誰がやっても厳しいお題でした。";
+  if(now>=90) return "完全犯罪です。";
+  return "";
+}
+function doScore(ex,restoring){
+  if(S.locked) return;
+  drawGlyphs(comp,S.w,true,"#1c2226"); var before=scoreOf(comp); // 吸う前・書き足す前
+  var g=comp.getContext("2d"); g.setTransform(1,0,0,1,0,0);
+  g.clearRect(0,0,comp.width,comp.height); g.drawImage(baseS,0,0); drawStrokes(g);
+  var now=scoreOf(comp), gain=now.total-before.total, t=S.t.join("");
+  var rtext=reaction(now.total,gain,t,ex);
+  $("react").innerHTML=esc(rtext).replace("{t}","<em>"+esc(t)+"</em>");
+  $("rNote").textContent=note(now.total,S.stars);
+  var hk=hankoText(now.total), he=$("hanko");
+  he.innerHTML=hk.replace(/\n/g,"<br>"); he.className="hanko"+(hk.length>3?" small":""); he.setAttribute("aria-label","部長の判子："+hk.replace(/\n/g,""));
+  setTimeout(function(){ he.className+=" go"; },restoring?0:350);
+  var ib=$("inkanBu"); ib.setAttribute("data-t",hk.replace(/\n/g,"").replace("差し戻し","差戻")); ib.className="stamp";
+  lockGuides(true);
+  S.share=makeShare({now:now.total,before:before.total,ex:ex,react:rtext.replace("{t}",t)});
+  $("shareImg").src=S.share.toDataURL("image/png"); $("shareMsg").textContent=""; $("shareMsg").classList.remove("sel");
+  if(S.daily){
+    if(!restoring) saveDaily(S.daily.d,snapshot(ex));
+    S.final=true; $("excuse").hidden=true;
+    $("rHint").textContent="今日のお題は1日1回だけ。また明日！";
+  } else $("rHint").textContent="";
+  $("bBack").hidden=!!S.daily;
+  lockUI(false);
+  if(!restoring){ sfx.stamp(); sfx.result(now.total); }
+  ghost.checked=true; render();
+  $("result").hidden=false;
+}
+
+/* ---- ボタン ---- */
+function setPen(thick){
+  S.pen=thick?0.085:0.045;
+  $("bThin").setAttribute("aria-pressed",thick?"false":"true");
+  $("bThick").setAttribute("aria-pressed",thick?"true":"false");
+}
+$("bThin").addEventListener("click",function(){setPen(false);});
+$("bThick").addEventListener("click",function(){setPen(true);});
+$("bUndo").addEventListener("click",function(){S.strokes.pop();render();});
+$("bClear").addEventListener("click",function(){S.strokes=[];render();});
+/* ---- 部長に見せる前に、言い訳を選ぶ（自己採点） ---- */
+var EXCUSES=["完璧","まあまあ","無理がある"];
+$("bScore").addEventListener("click",function(){
+  if(S.locked||S.final||S.anim) return;
+  $("coach").hidden=true; $("excuse").hidden=false; sfx.tap();
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-ex]"),function(b){
+  b.addEventListener("click",function(){ $("excuse").hidden=true; doScore(+b.getAttribute("data-ex")); });
+});
+$("exCancel").addEventListener("click",function(){ $("excuse").hidden=true; });
+$("bNext").addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"});
+  S.daily=null; S.custom=null;
+  if(tut>=0){
+    tut++;
+    if(tut>=TUT.length){ tut=-1; setTutDone(); S.firstPending=true; coach("これで準備完了！ ここからは本番。部長の無茶振りが続きます。",null); }
+  }
+  newRound();
+});
+ghost.addEventListener("change",render);
+$("bAgain").addEventListener("click",function(){ startCustom(S.w.join(""),S.t.join("")); }); // 今日のお題でも、練習としてもう一度
+$("bMenuR").addEventListener("click",function(){ $("result").hidden=true; openMenu(); });
+$("bReplay").addEventListener("click",function(){
+  if(!buildReplay().evs.length){ $("shareMsg").textContent="まだ何も手を加えていないので、リプレイするものがありません。"; return; }
+  $("result").hidden=true; replay(true);
+});
+$("bBack").addEventListener("click",function(){ $("result").hidden=true; if(!S.final) lockGuides(false); }); // もう一度見せるまでは、掛け線も選び直せる
+$("bShare").addEventListener("click",shareImage);
+$("bLink").addEventListener("click",function(){ // 同じお題に挑戦できるリンク（画像の保存だけになる環境でも渡せるように）
+  var url=challengeUrl(S.w.join(""),S.t.join("")), msg=$("shareMsg");
+  function manual(){ msg.textContent="自動でコピーできませんでした。このリンクを長押ししてコピーしてください："+url; msg.classList.add("sel"); }
+  try{ navigator.clipboard.writeText(url).then(function(){ msg.classList.remove("sel"); msg.textContent="リンクをコピーしました。「これ、あなたならどう直す？」と送ってみてください。"; },manual); }
+  catch(e){ manual(); }
+});
+var rt; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(layout,150);});
+
+lockUI(true); layout();
+var ready=Promise.resolve(); // 端末のフォントだけを使うので、読み込み待ちは不要
+function first(){ if(!tutDone()) tut=0; newRound(); }
+
+/* ---- お題指定モード：入力・最近のお題・リンク ---- */
+var RECENT_KEY="gomakashi-recent";
+function getRecent(){ try{ return JSON.parse(localStorage.getItem(RECENT_KEY)||"[]"); }catch(e){ return []; } }
+function addRecent(w,t){
+  var r=getRecent().filter(function(x){ return !(x[0]===w&&x[1]===t); }); r.unshift([w,t]);
+  try{ localStorage.setItem(RECENT_KEY,JSON.stringify(r.slice(0,6))); }catch(e){}
+}
+function pairError(w,t){
+  var W=chars(w), T=chars(t);
+  if(!W.length||!T.length) return "両方に入力してください。";
+  if(W.length>6||T.length>6) return "6文字までにしてください。";
+  if(W.length!==T.length) return "文字数をそろえてください（今は"+W.length+"文字と"+T.length+"文字）。";
+  if(W.join("")===T.join("")) return "同じ言葉どうしは選べません。";
+  return "";
+}
+function startCustom(w,t){
+  S.daily=null; S.custom={w:chars(w).join(""),t:chars(t).join("")}; tut=-1;
+  $("coach").hidden=true; clearHl(); $("picker").hidden=true; $("result").hidden=true; closeMenu();
+  window.scrollTo({top:0,behavior:"auto"}); newRound();
+}
+function openPicker(){
+  $("pErr").textContent="";
+  var box=$("pRecent"); box.textContent="";
+  var r=getRecent();
+  if(r.length){
+    var lab=document.createElement("span"); lab.textContent="最近のお題："; box.appendChild(lab);
+    r.forEach(function(x){
+      var b=document.createElement("button"); b.type="button"; b.textContent=x[0]+"→"+x[1];
+      b.addEventListener("click",function(){ $("iW").value=x[0]; $("iT").value=x[1]; $("pErr").textContent=""; });
+      box.appendChild(b);
+    });
+  }
+  $("picker").hidden=false;
+}
+$("pCancel").addEventListener("click",function(){ $("picker").hidden=true; });
+$("pGo").addEventListener("click",function(){
+  var w=$("iW").value.replace(/\s/g,""), t=$("iT").value.replace(/\s/g,""), err=pairError(w,t);
+  if(err){ $("pErr").textContent=err; sfx.bad(); return; }
+  startCustom(w,t);
+});
+function linkPair(){ // ?w=大&t=犬 のリンクで開かれたら、そのお題から始める
+  try{
+    var q=new URLSearchParams(location.search), w=q.get("w"), t=q.get("t");
+    if(w&&t&&!pairError(w,t)) return [w,t];
+  }catch(e){}
+  return null;
+}
+/* ---- メニュー（タイトル画面） ---- */
+function openMenu(){
+  if(S.locked&&S.w.length) return; // スロットが回っている間は開かない
+  $("bTBack").hidden=!S.w.length; showTitle();
+}
+function closeMenu(){ cancelAnimationFrame(tRaf); $("title").hidden=true; }
+$("bMenu").addEventListener("click",openMenu);
+/* ---- 効果音（音声ファイルなし。Web Audioで合成） ---- */
+var SFX_KEY="gomakashi-mute", actx=null, muted=false, noiseBuf=null;
+try{ muted=localStorage.getItem(SFX_KEY)==="1"; }catch(e){}
+function initAudio(){
+  try{
+    if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; actx=new AC(); }
+    if(actx.state==="suspended") actx.resume();
+  }catch(e){}
+  bgmStart();
+}
+// iPhoneでは指を離したときに音が有効になることがあるので、押したときと離したときの両方で呼ぶ
+["pointerdown","pointerup","keydown"].forEach(function(t){ document.addEventListener(t,initAudio,true); });
+function tone(f1,f2,dur,type,vol,delay){
+  if(!actx||muted) return;
+  try{
+    var t=actx.currentTime+(delay||0), o=actx.createOscillator(), gn=actx.createGain();
+    o.type=type||"sine"; o.frequency.setValueAtTime(f1,t); if(f2&&f2!==f1) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    gn.gain.setValueAtTime(0.0001,t); gn.gain.exponentialRampToValueAtTime(vol||0.1,t+0.01); gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(gn).connect(actx.destination); o.start(t); o.stop(t+dur+0.03);
+  }catch(e){}
+}
+function noise(dur,f1,f2,vol,delay){
+  if(!actx||muted) return;
+  try{
+    if(!noiseBuf){ noiseBuf=actx.createBuffer(1,actx.sampleRate,actx.sampleRate); var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+    var t=actx.currentTime+(delay||0), s=actx.createBufferSource(), bp=actx.createBiquadFilter(), gn=actx.createGain();
+    s.buffer=noiseBuf; bp.type="bandpass"; bp.Q.value=1.2; bp.frequency.setValueAtTime(f1,t); if(f2) bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    gn.gain.setValueAtTime(0.0001,t); gn.gain.exponentialRampToValueAtTime(vol||0.2,t+0.012); gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    s.connect(bp).connect(gn).connect(actx.destination); s.start(t); s.stop(t+dur+0.03);
+  }catch(e){}
+}
+function vibrate(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+var sfx={
+  tick:function(){ tone(1400,1400,0.025,"square",0.02); },
+  stop:function(){ tone(300,170,0.12,"triangle",0.14); },                        // リールが止まる
+  pop:function(){ tone(660,660,0.07,"sine",0.09); tone(990,990,0.09,"sine",0.07,0.07); },
+  rollStart:function(sec){ // お題のシャッフル中「とぅるるるるる」：震える音を、だんだん高く
+    var h={stop:function(){}};
+    if(!actx||muted) return h;
+    try{
+      var t=actx.currentTime, o=actx.createOscillator(), f=actx.createBiquadFilter(), am=actx.createGain(), lfo=actx.createOscillator(), lg=actx.createGain(), g=actx.createGain();
+      tone(880,660,0.07,"square",0.05);                                            // とぅ
+      o.type="square"; o.frequency.setValueAtTime(520,t+0.06); o.frequency.linearRampToValueAtTime(820,t+sec);
+      f.type="lowpass"; f.frequency.value=2400;
+      lfo.type="square"; lfo.frequency.value=21; lg.gain.value=0.5; am.gain.value=0.5; // るるるる
+      lfo.connect(lg).connect(am.gain);
+      g.gain.setValueAtTime(0.0001,t+0.06); g.gain.exponentialRampToValueAtTime(0.05,t+0.1);
+      o.connect(f).connect(am).connect(g).connect(actx.destination);
+      o.start(t+0.06); lfo.start(t+0.06); o.stop(t+sec+1); lfo.stop(t+sec+1);
+      h.stop=function(){ try{ var n=actx.currentTime; g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(0.0001,n,0.02); o.stop(n+0.2); lfo.stop(n+0.2); }catch(e){} };
+    }catch(e){}
+    return h;
+  },
+  shock:function(){ // お題が決まった瞬間「ガーン！」：雷のバリッ＋ゴロゴロ＋不協和なブラス
+    if(!actx||muted) return;
+    try{
+      var t=actx.currentTime;
+      if(!noiseBuf) noise(0.001,1000,null,0.0001);
+      noise(0.14,3200,1200,0.4);                                                   // バリッ
+      var s=actx.createBufferSource(), f=actx.createBiquadFilter(), g=actx.createGain();   // ゴロゴロ…
+      s.buffer=noiseBuf; s.loop=true; f.type="lowpass"; f.frequency.setValueAtTime(500,t); f.frequency.exponentialRampToValueAtTime(110,t+2.2);
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.55,t+0.05); g.gain.linearRampToValueAtTime(0.22,t+0.45);
+      g.gain.linearRampToValueAtTime(0.38,t+0.75); g.gain.linearRampToValueAtTime(0.15,t+1.3); g.gain.exponentialRampToValueAtTime(0.0001,t+2.3);
+      s.connect(f).connect(g).connect(actx.destination); s.start(t); s.stop(t+2.4);
+      [65.4,92.5,130.8,155.6,185].forEach(function(fr){                             // ガーン（ド・ファ♯・ド・ミ♭・ファ♯）
+        var o=actx.createOscillator(), lp=actx.createBiquadFilter(), og=actx.createGain();
+        o.type="sawtooth"; o.frequency.setValueAtTime(fr,t); o.frequency.exponentialRampToValueAtTime(fr*0.94,t+1.4);
+        lp.type="lowpass"; lp.frequency.setValueAtTime(2600,t); lp.frequency.exponentialRampToValueAtTime(400,t+1.4);
+        og.gain.setValueAtTime(0.0001,t); og.gain.exponentialRampToValueAtTime(0.075,t+0.015); og.gain.exponentialRampToValueAtTime(0.0001,t+1.5);
+        o.connect(lp).connect(og).connect(actx.destination); o.start(t); o.stop(t+1.6);
+      });
+      vibrate([60,40,120]);
+    }catch(e){}
+  },
+  claps:function(n,sec,vol,delay){ // 拍手：手拍子の音を、ばらばらのタイミングでたくさん重ねる
+    for(var i=0;i<n;i++){ var d=(delay||0)+Math.random()*sec, fq=900+Math.random()*1600;
+      noise(0.03,fq,null,vol*(0.6+Math.random()*0.4),d); noise(0.08,fq*0.9,null,vol*0.35,d+0.012); }
+  },
+  sadTrombone:function(){ // ぷぅ〜ぷぅ〜ぷぅ〜ぷぅ〜〜
+    [[196,0.15],[185,0.55],[175,0.95]].forEach(function(x){ tone(x[0],x[0]*0.98,0.36,"sawtooth",0.045,x[1]); });
+    tone(165,150,0.9,"sawtooth",0.045,1.35); vibrate([30,40,30]);
+  },
+  result:function(score){ // 結果に応じた反応
+    if(score>=90){ sfx.good(); sfx.claps(70,1.6,0.12,0.2); }      // 大拍手
+    else if(score>=75){ sfx.claps(36,1.1,0.1,0.2); }              // 拍手
+    else if(score>=60){ sfx.claps(4,1.0,0.1,0.25); }              // パチ…パチ…（まばら）
+    else sfx.sadTrombone();
+  },
+  pen:function(){ noise(0.09,2600,4200,0.1); },                                  // しゃっ
+  scrub:function(){ noise(0.11,1500,2800,0.13); noise(0.06,3200,null,0.05,0.05); }, // ガシガシ（ペンを荒く往復させる音）
+  zat:function(){ noise(0.28,1200,5000,0.2); },                                  // 掛け線 ザッ
+  chu:function(){ tone(1500,500,0.7,"sine",0.08); tone(1560,520,0.7,"sine",0.035); }, // 注射 ちゅ〜
+  tap:function(){ tone(880,880,0.05,"sine",0.06); },
+  stamp:function(){ tone(140,70,0.22,"triangle",0.2); noise(0.12,600,300,0.14); vibrate(20); }, // 査定のドン
+  good:function(){ [523,659,784,1047].forEach(function(f,i){ tone(f,f,0.16,"triangle",0.09,0.18+i*0.09); }); },
+  meh:function(){ tone(523,523,0.15,"triangle",0.08,0.18); tone(494,494,0.25,"triangle",0.08,0.34); },
+  bad:function(){ tone(220,110,0.5,"sawtooth",0.05,0.2); vibrate([30,40,30]); }
+};
+function setMuteBtn(){
+  var b=$("bMute"); b.textContent=muted?"🔇":"🔊";
+  b.setAttribute("aria-label",muted?"音を出す":"音を消す"); b.setAttribute("aria-pressed",muted?"true":"false");
+}
+$("bMute").addEventListener("click",function(){
+  initAudio(); muted=!muted; try{ localStorage.setItem(SFX_KEY,muted?"1":"0"); }catch(e){}
+  setMuteBtn(); if(muted) bgmStop(); else { sfx.tap(); bgmStart(); }
+});
+setMuteBtn();
+
+/* ---- BGM：叩き台「洗濯」のメロディをそのまま使い、コード・ベース・ドラムを足して仕上げたもの（音声ファイルなし） ---- */
+var BGM_BPM=92, BGM_VOL=0.3;
+// メロディ [16分の位置, 音の高さ(MIDI), 長さ(16分の数)]。Aは叩き台どおり、Bは叩き台の動きを使った合いの手
+var MEL_A=[[0,67,2],[4,79,2],[8,77,1],[9,75,1],[10,67,3],[14,76,2],
+  [16,77,1],[17,76,1],[18,74,1],[19,72,1],[20,70,2],[22,73,2],[24,75,6],
+  [32,73,2],[36,80,2],[40,77,1],[41,76,1],[42,75,3],[46,72,2],
+  [48,69,2],[50,72,2],[52,67,2],[54,71,2],[56,72,7]];
+var MEL_B=[[0,84,1],[1,82,1],[2,81,1],[3,79,1],[4,77,3],
+  [16,79,2],[20,79,2],[24,77,1],[25,75,1],[26,72,3],
+  [32,80,1],[33,78,1],[34,77,1],[35,75,1],[36,73,3],
+  [48,79,2],[52,77,2],[56,75,2],[60,74,2]];
+// コード [位置, 根音(MIDI), 種類]：| C7 | F7  A♭7 | D♭7  C7 | F  G7  C |
+var CH_A=[[0,48,"7"],[16,53,"7"],[24,56,"7"],[32,49,"7"],[40,48,"7"],[48,53,""],[52,55,"7"],[56,48,"6"]];
+var CH_B=[[0,53,"7"],[16,48,"7"],[32,49,"7"],[48,55,"7#5"]];
+var QUAL={"":[0,4,7],"6":[0,4,7,9],"7":[0,4,7,10],"7#5":[0,4,8,10]};
+var FORM=[[MEL_A,CH_A,"lead"],[MEL_A,CH_A,"lead2"],[MEL_B,CH_B,"bell"],[MEL_A,CH_A,"lead"]]; // 16小節でひと回り
+var BGM_STEPS=FORM.length*64;
+function mtof(m){ return 440*Math.pow(2,(m-69)/12); }
+function chordAt(ch,s){ var c=ch[0]; for(var i=0;i<ch.length;i++) if(ch[i][0]<=s) c=ch[i]; return c; }
+function nbuf(c){
+  if(!c.__nb){ var b=c.createBuffer(1,c.sampleRate,c.sampleRate), d=b.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; c.__nb=b; }
+  return c.__nb;
+}
+function pulseWave(c,duty){ // ファミコンの矩形波（デューティ比 12.5%・25%・50%）
+  c.__pw=c.__pw||{};
+  if(!c.__pw[duty]){
+    var N=64, re=new Float32Array(N), im=new Float32Array(N);
+    for(var n=1;n<N;n++) re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*duty);
+    c.__pw[duty]=c.createPeriodicWave(re,im);
+  }
+  return c.__pw[duty];
+}
+function bVoice(c,dest,t,freq,dur,type,peak,cut,rel,detune){
+  var o=c.createOscillator(), f=c.createBiquadFilter(), g=c.createGain();
+  if(typeof type==="number") o.setPeriodicWave(pulseWave(c,type)); else o.type=type;
+  o.frequency.setValueAtTime(freq,t); if(detune) o.detune.setValueAtTime(detune,t);
+  f.type="lowpass"; f.frequency.setValueAtTime(cut,t); f.Q.value=0.7;
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+0.008);
+  g.gain.setTargetAtTime(peak*0.6,t+0.008,dur*0.4); g.gain.setTargetAtTime(0.0001,t+dur,rel);
+  o.connect(f).connect(g).connect(dest); o.start(t); o.stop(t+dur+rel*6+0.05);
+}
+function bNoise(c,dest,t,dur,type,freq,peak){
+  var s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain();
+  s.buffer=nbuf(c); f.type=type; f.frequency.value=freq;
+  g.gain.setValueAtTime(peak,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  s.connect(f).connect(g).connect(dest); s.start(t,Math.random()*0.5); s.stop(t+dur+0.02);
+}
+function bKick(c,dest,t){
+  var o=c.createOscillator(), g=c.createGain();
+  o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(45,t+0.12);
+  g.gain.setValueAtTime(0.8,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
+  o.connect(g).connect(dest); o.start(t); o.stop(t+0.3);
+}
+function bClap(c,dest,t,p){ // 手拍子：短い雑音を3回重ねて、少し響かせる
+  for(var i=0;i<3;i++) bNoise(c,dest,t+i*0.011,0.022,"bandpass",1300,0.42*p);
+  bNoise(c,dest,t+0.033,0.15,"bandpass",1150,0.3*p);
+}
+function bgmStep(c,dest,s,t,spb){
+  var sec=FORM[Math.floor(s/64)%FORM.length], l=s%64, b=l%16, mel=sec[0], ch=sec[1], i;
+  for(i=0;i<mel.length;i++) if(mel[i][0]===l){                  // メロディ
+    var m=mel[i], d=m[2]*spb*0.92;
+    var duty=sec[2]==="bell"?0.125:sec[2]==="lead2"?0.5:0.25;   // A=25%、2回目のA=50%、B=12.5%
+    bVoice(c,dest,t,mtof(m[1]),d,duty,0.09,12000,0.04);
+  }
+  var cd=chordAt(ch,l), root=cd[1];
+  var bp={0:[0,2],3:[0,1],6:[12,1],8:[0,2],11:[7,1],14:[10,1]}[b]; // ベース
+  if(bp) bVoice(c,dest,t,mtof(root-12+bp[0]),bp[1]*spb*0.85,"triangle",0.34,700,0.04);
+  if(b===2||b===10){                                              // 和音（裏で短く刻む）
+    var iv=QUAL[cd[2]];
+    for(i=0;i<iv.length;i++){ var n=root+iv[i]; while(n<55) n+=12; while(n>67) n-=12; bVoice(c,dest,t,mtof(n),spb*1.4,"sawtooth",0.03,1400,0.05); }
+  }
+  if(b===0||b===6||b===10) bKick(c,dest,t);                        // ドラム
+  if(b===4||b===12) bClap(c,dest,t,1);
+  if(l===62||l===63) bClap(c,dest,t,0.55);                         // 4小節ごとの小さなフィル
+}
+
+// ゲーム中に鳴らす（先読みで少しずつ予約する）。🔊で音を消すと止まり、メニューでBGMだけ切ることもできる
+var BGM_KEY="gomakashi-bgm", bgmOn=true, BG={playing:false};
+try{ bgmOn=localStorage.getItem(BGM_KEY)!=="0"; }catch(e){}
+function bgmStart(){
+  if(!actx||muted||!bgmOn||BG.playing||document.hidden) return;
+  try{
+    BG.bus=actx.createGain(); BG.bus.gain.value=BGM_VOL; BG.bus.connect(actx.destination);
+    BG.step=0; BG.next=actx.currentTime+0.12; BG.playing=true; BG.timer=setInterval(bgmTick,25);
+  }catch(e){ BG.playing=false; }
+}
+function bgmTick(){
+  var spb=60/BGM_BPM/4, now=actx.currentTime;
+  if(BG.next<now-0.2) BG.next=now+0.05; // 止まっていた間の分はまとめて鳴らさない
+  while(BG.next<now+0.15){ bgmStep(actx,BG.bus,BG.step,BG.next,spb); BG.step=(BG.step+1)%BGM_STEPS; BG.next+=spb; }
+}
+function bgmStop(){
+  if(!BG.playing) return;
+  BG.playing=false; clearInterval(BG.timer);
+  var b=BG.bus; try{ b.gain.setTargetAtTime(0.0001,actx.currentTime,0.05); }catch(e){}
+  setTimeout(function(){ try{ b.disconnect(); }catch(e){} },500);
+}
+document.addEventListener("visibilitychange",function(){ if(document.hidden) bgmStop(); else bgmStart(); });
+function setBgmBtn(){ var b=$("bBgm"); b.textContent="BGM："+(bgmOn?"オン":"オフ"); b.setAttribute("aria-pressed",bgmOn?"false":"true"); }
+$("bBgm").addEventListener("click",function(){
+  bgmOn=!bgmOn; try{ localStorage.setItem(BGM_KEY,bgmOn?"1":"0"); }catch(e){}
+  setBgmBtn(); initAudio(); if(bgmOn) bgmStart(); else bgmStop();
+});
+setBgmBtn();
+
+/* ---- 今日のお題：日本時間の日付で、全員同じお題。1日1回だけ ---- */
+var DAILY=[["大阪府", "自転車"], ["木", "有"], ["千円", "吉田"], ["千差万別", "休日出勤"], ["州", "円"], ["た", "さ"], ["旧", "来"], ["社長", "出張"], ["ス", "毛"], ["ロ", "九"], ["あ", "方"], ["元気", "中村"], ["十人十色", "ステーキ"], ["川", "も"], ["バナナ", "鹿児島"], ["ライオン", "定時退社"], ["生ビール", "千差万別"], ["右", "カ"], ["う", "平"], ["うどん", "おでん"], ["に", "主"], ["サバ", "カメ"], ["天下一品", "千差万別"], ["さる", "林田"], ["石川", "本田"], ["ガム", "正月"], ["もやし", "おでん"], ["はな", "ピザ"], ["りんご", "山田家"], ["ノ", "む"], ["ぶどう", "東京都"], ["マ", "い"], ["五分五分", "カタログ"], ["八", "甲"], ["ゆき", "とり"], ["やま", "石川"], ["す", "白"], ["川", "八"], ["お弁当", "唐揚げ"], ["ぶどう", "天津飯"], ["部長", "定時"], ["カニ", "部長"], ["にわとり", "本末転倒"], ["バナナ", "お弁当"], ["大木", "名刺"], ["おでん", "ぶどう"], ["うし", "先生"], ["す", "林"], ["ソ", "円"], ["天丼", "ボス"], ["氷", "ら"], ["本田", "大木"], ["メモ", "富士"], ["は", "主"], ["村", "少"], ["本末転倒", "定時退社"], ["ステーキ", "部長代理"], ["ラーメン", "ライオン"], ["ハム", "出張"], ["全力投球", "三日坊主"], ["メロン", "ラジオ"], ["石川", "千円"], ["うし", "上司"], ["石川", "あめ"], ["天才", "カメ"], ["学校", "万円"], ["人参", "牛丼"], ["にわとり", "以心伝心"], ["川", "わ"], ["天丼", "九州"], ["ミス", "カメ"], ["休日出勤", "部長代理"], ["コアラ", "すいか"], ["山田家", "鹿児島"], ["天丼", "大阪"], ["会社", "東京"], ["すいか", "ラジオ"], ["元気", "メモ"], ["む", "草"], ["ライオン", "部長代理"], ["天丼", "あめ"], ["夕", "山"], ["千差万別", "右往左往"], ["本田", "小林"], ["ク", "先"], ["あ", "氷"], ["かぼちゃ", "七転八倒"], ["ぶどう", "トマト"], ["給食", "田中"], ["川口", "正月"], ["中村", "万円"], ["田中家", "ラクダ"], ["ビール", "キムチ"], ["白米", "京都"], ["部長", "出張"], ["いちご", "京都府"], ["エビ", "ボス"], ["力", "申"], ["川口", "あめ"], ["林", "森"], ["万円", "大木"], ["竹田", "寿司"], ["土日", "元気"], ["ら", "万"], ["木村", "給食"], ["牛丼", "友達"], ["林", "ね"], ["中田", "白米"], ["石川", "はな"], ["さる", "出張"], ["少", "夕"], ["人参", "友達"], ["九", "手"], ["古川", "山本"], ["おでん", "ゴリラ"], ["カメ", "ミス"], ["正月", "給料"], ["テレビ", "富士山"], ["千円", "下山"], ["平和", "太陽"], ["あ", "人"], ["学校", "京都"], ["天", "内"], ["すいか", "みかん"], ["カ", "未"], ["七転八倒", "本末転倒"], ["カタログ", "三日坊主"], ["ガム", "定時"], ["ピザ", "北川"], ["本気", "牛丼"], ["社長", "上司"], ["休日出勤", "千差万別"], ["ヨ", "本"], ["大阪", "四国"], ["上司", "九州"], ["七転八倒", "右往左往"], ["牛丼", "会社"], ["ま", "ガ"], ["木村", "社長"], ["日本人", "天津飯"], ["カメ", "本田"], ["火事", "前田"], ["はな", "タコ"], ["いぬ", "竹田"], ["ネタ", "平和"], ["給料", "ピザ"], ["にわとり", "五分五分"], ["北海道", "天津飯"], ["れ", "由"], ["寸", "玉"], ["タコ", "火事"], ["テレビ", "ひつじ"], ["カメ", "人参"], ["九", "体"], ["会社", "中村"], ["さる", "太陽"], ["け", "ま"], ["カ", "寸"], ["部長", "万円"], ["下山", "中村"], ["人参", "富士"], ["バナナ", "おでん"], ["明", "年"], ["キリン", "キムチ"], ["西田", "寿司"], ["四国", "さる"], ["カタログ", "かぼちゃ"], ["名刺", "西田"], ["生", "夕"], ["家族", "白米"], ["くま", "小林"], ["フ", "女"], ["牛", "火"], ["テレビ", "会社員"], ["田中家", "北海道"], ["火事", "本気"], ["家族", "林田"], ["ガ", "名"], ["ラクダ", "きつね"], ["正月", "古川"], ["光", "月"], ["全力投球", "本末転倒"], ["社長", "大阪"], ["全力投球", "弱肉強食"], ["ワ", "明"], ["口", "は"], ["人", "八"], ["元気", "正月"], ["外", "大"], ["ミス", "出張"], ["本田", "人参"], ["大阪", "ピザ"], ["州", "休"], ["みかん", "うどん"], ["い", "ユ"], ["古川", "そら"], ["ラジオ", "社長室"], ["東京都", "北海道"], ["ギター", "山田家"], ["首", "犬"], ["東京", "あめ"], ["メロン", "きつね"], ["土日", "竹田"], ["ソ", "未"], ["元気", "寿司"], ["正月", "白米"], ["山", "角"], ["キリン", "ラジオ"], ["毛", "も"], ["東京都", "名古屋"], ["穴", "甲"], ["土", "牛"], ["手", "わ"], ["学", "ス"], ["大根", "木村"], ["いちご", "東京都"], ["る", "水"], ["ね", "さ"], ["カレー", "ラジオ"], ["会社", "富士"], ["古川", "川口"], ["生ビール", "三日坊主"], ["かぼちゃ", "定時退社"], ["五分五分", "三日坊主"], ["社長", "時計"], ["カニ", "山田"], ["カメ", "田中"], ["カ", "る"], ["早", "も"], ["有休", "本気"], ["丸", "万"], ["ラジオ", "パンダ"], ["家族", "北川"], ["円", "む"], ["いぬ", "有休"], ["名刺", "時計"], ["一心同体", "右往左往"], ["夕", "玉"], ["土", "天"], ["夕", "白"], ["部長", "竹田"], ["一期一会", "一日一善"], ["いぬ", "はな"], ["三日坊主", "全力投球"], ["ぶどう", "うどん"], ["ほ", "出"], ["ぶどう", "うさぎ"], ["ハム", "ミス"], ["字", "太"], ["本末転倒", "千差万別"], ["万円", "九州"], ["部長", "京都"], ["平和", "やま"], ["平和", "牛丼"], ["千", "体"], ["以心伝心", "起死回生"], ["木村", "石川"], ["元気", "本田"], ["九", "森"], ["田中さん", "定時退社"], ["さ", "米"], ["力", "太"], ["ウ", "王"], ["さ", "由"], ["七転八倒", "有言実行"], ["外", "ロ"], ["ノ", "カ"], ["コーヒー", "にわとり"], ["虫", "ら"], ["家族", "田中"], ["ピアノ", "パンダ"], ["ウ", "多"], ["タコ", "時計"], ["いちご", "キリン"], ["一日一善", "部長代理"], ["ラジオ", "バナナ"], ["給食", "白米"], ["パスタ", "山田家"], ["川口", "中村"], ["メロン", "ギター"], ["テレビ", "大阪府"], ["やま", "出張"], ["カニ", "時計"], ["コーヒー", "定時退社"], ["メモ", "東京"], ["大根", "山田"], ["正月", "天才"], ["すし", "有休"], ["コアラ", "ぶどう"], ["ウ", "ユ"], ["九州", "うみ"], ["穴", "に"], ["お", "ゆ"], ["サバ", "ボス"], ["以心伝心", "カタログ"], ["年", "寸"], ["干", "お"], ["ン", "林"], ["マ", "人"], ["そら", "うし"], ["ラーメン", "部長代理"], ["京都", "定時"], ["日", "体"], ["サバ", "山田"], ["ボス", "ゆき"], ["体", "女"], ["イカ", "カニ"], ["回", "多"], ["うどん", "みかん"], ["名古屋", "自転車"], ["時計", "会社"], ["サバ", "ハム"], ["ピアノ", "富士山"], ["フ", "マ"], ["いちご", "きつね"], ["米", "寸"], ["ピアノ", "うさぎ"], ["うし", "会社"], ["三日坊主", "休日出勤"], ["ハム", "天才"], ["子", "ほ"], ["末", "百"], ["多", "自"], ["千円", "小川"], ["牛", "林"], ["すし", "天才"], ["起死回生", "本末転倒"], ["早", "九"], ["京都", "小林"], ["みかん", "ぶどう"], ["ミス", "パン"], ["キリン", "たぬき"], ["学", "森"], ["うどん", "鹿児島"], ["ピザ", "太陽"], ["天下一品", "七転八倒"], ["自転車", "鹿児島"], ["口", "星"], ["ステーキ", "天下一品"], ["ガム", "北川"], ["すいか", "山田家"], ["九州", "大阪"], ["下山", "さる"], ["本気", "山田"], ["定時", "そら"], ["うし", "はな"], ["ろ", "末"], ["定時", "本田"], ["石川", "天才"], ["北川", "給料"], ["五分五分", "目玉焼き"], ["キリン", "ギター"], ["に", "山"], ["マ", "ン"], ["下山", "先生"], ["いちご", "パスタ"], ["山田", "京都"], ["名刺", "万円"], ["ク", "刀"], ["生ビール", "ライオン"], ["古川", "四国"], ["上司", "上田"], ["イカ", "メモ"], ["定時", "東京"], ["たぬき", "東京都"], ["鹿児島", "自転車"]];
+var DAILY_START="2026-11-19"; // 「今日のお題 #1」の日（日本時間）。公開日に合わせて変える
+function jstDate(){ return new Date(Date.now()+9*3600e3).toISOString().slice(0,10); }
+function dayNo(d){ return Math.round((Date.parse(d+"T00:00:00Z")-Date.parse(DAILY_START+"T00:00:00Z"))/864e5)+1; }
+function dailyPair(d){ var L=DAILY.length, i=((dayNo(d)-1)%L+L)%L; return DAILY[i]; }
+function seeded(str){ // 同じ日付なら同じ並びの乱数
+  var h=1779033703^str.length; for(var i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
+  return function(){ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); h^=h>>>16; return (h>>>0)/4294967296; };
+}
+function dailyKey(d){ return "gomakashi-daily-"+d; }
+function loadDaily(d){ try{ var v=localStorage.getItem(dailyKey(d)); return v?JSON.parse(v):null; }catch(e){ return null; } }
+function saveDaily(d,v){ try{ localStorage.setItem(dailyKey(d),JSON.stringify(v)); }catch(e){} }
+function startDaily(){
+  S.custom=null; S.daily={d:jstDate()}; S.daily.n=dayNo(S.daily.d);
+  tut=-1; $("coach").hidden=true; clearHl(); newRound();
+}
+function snapshot(ex){ // 今日のお題の結果を、書いた線ごと保存（リプレイと作品画像を作り直せるように）
+  var t0=S.recT0||0, r3=function(v){ return Math.round(v*1000)/1000; }, gk=null;
+  ["h","v","d1","d2"].forEach(function(k){ if(GUIDE[k]) gk=k; });
+  return {d:S.daily.d,n:S.daily.n,ex:ex,
+    strokes:S.strokes.map(function(st){ return {w:st.w,p:st.p.map(function(q){ return [r3(q[0]),r3(q[1])]; }),
+      ts:(st.ts||[]).map(function(x){ return Math.round(x-t0); })}; }),
+    guide:gk?{k:gk,gap:GUIDE.gap,t:Math.round((S.guideT||t0)-t0)}:null,
+    suck:S.suck?{x:r3(S.suck.x),y:r3(S.suck.y),t:Math.round((S.suckT||t0)-t0)}:null};
+}
+function restoreDaily(v){
+  S.strokes=v.strokes||[];
+  if(v.guide){ setGuide(v.guide.k); GUIDE.gap=v.guide.gap; gGap.value=Math.round(v.guide.gap*100); S.guideT=v.guide.t; }
+  if(v.suck){ S.suck={x:v.suck.x,y:v.suck.y,r:SUCK_R}; S.suckT=v.suck.t; S.shotUsed=true; setShotBtn("注射（使用済み）",false); }
+  paintBase(); render(); doScore(v.ex,true);
+}
+
+/* ---- 犯行リプレイ：書いた順に、早回しで再生 ---- */
+var RP_PEN_MS=3500; // 書き足し全体を何ミリ秒に縮めるか
+function buildReplay(){
+  var evs=[], tot=0, t=400;
+  S.strokes.forEach(function(st){
+    var T=st.ts||[], a=T.length?T[0]:0, b=T.length?T[T.length-1]:a; tot+=b-a; evs.push({type:"s",st:st,t0:a,t1:b});
+  });
+  if((GUIDE.h||GUIDE.v||GUIDE.d1||GUIDE.d2)&&S.guideT!=null) evs.push({type:"g",t0:S.guideT});
+  if(S.suck&&S.suckT!=null) evs.push({type:"k",t0:S.suckT});
+  evs.sort(function(x,y){ return x.t0-y.t0; });
+  var speed=Math.max(1,tot/RP_PEN_MS), g=null, k=null;
+  evs.forEach(function(e){
+    e.at=t;
+    if(e.type==="s"){ e.speed=speed; t+=Math.max(30,(e.t1-e.t0)/speed)+40; }
+    else if(e.type==="g"){ g=e; t+=600; } else { k=e; t+=1300; }
+  });
+  return {evs:evs,end:t+300,g:g,k:k};
+}
+function drawReplayStrokes(g,ms){
+  var c=S.cell;
+  g.setTransform(S.dpr,0,0,S.dpr,0,0);
+  g.strokeStyle="#1c2226"; g.fillStyle="#1c2226"; g.lineCap="round"; g.lineJoin="round";
+  S.rp.evs.forEach(function(e){
+    if(e.type!=="s"||ms<e.at) return;
+    var P=e.st.p, T=e.st.ts||[], local=e.t0+(ms-e.at)*e.speed, j;
+    g.lineWidth=e.st.w*c;
+    if(P.length===1){ g.beginPath(); g.arc(P[0][0]*c,P[0][1]*c,e.st.w*c/2,0,Math.PI*2); g.fill(); return; }
+    g.beginPath(); g.moveTo(P[0][0]*c,P[0][1]*c);
+    for(j=1;j<P.length;j++){
+      var tj=T[j]!=null?T[j]:Infinity;
+      if(tj<=local||!T.length){ g.lineTo(P[j][0]*c,P[j][1]*c); continue; }
+      var tp=T[j-1]!=null?T[j-1]:tj, span=tj-tp, r=span>0?Math.max(0,Math.min(1,(local-tp)/span)):1;
+      g.lineTo((P[j-1][0]+(P[j][0]-P[j-1][0])*r)*c,(P[j-1][1]+(P[j][1]-P[j-1][1])*r)*c); break;
+    }
+    g.stroke();
+  });
+}
+function replay(reopen){
+  if(S.locked||S.anim) return;
+  var R=buildReplay(); if(!R.evs.length) return; // 掛け線だけでも再生する
+  S.anim=true; S.rp=R; R.t0=performance.now();
+  if(S.suck){ S.suck.r=0; paintBase(); }
+  $("frame").scrollIntoView({block:"center",behavior:REDUCED?"auto":"smooth"});
+  (function step(now){
+    var ms=now-R.t0;
+    if(R.k&&!R.kDone&&ms>=R.k.at){ R.kDone=true; S.suck.r=SUCK_R; paintBase(); showFx([S.suck.x,S.suck.y]); sfx.chu(); }
+    if(R.g&&!R.gDone&&ms>=R.g.at){ R.gDone=true; sfx.zat(); }
+    R.evs.forEach(function(e){ if(e.type==="s"&&!e.snd&&ms>=e.at){ e.snd=true; sfx.pen(); } });
+    render();
+    if(ms<R.end) requestAnimationFrame(step);
+    else { S.rp=null; S.anim=false; if(S.suck){ S.suck.r=SUCK_R; paintBase(); } render();
+      if(reopen) setTimeout(function(){ $("result").hidden=false; },600); }
+  })(R.t0);
+}
+
+/* ---- 作品画像（ビフォーアフター）を1枚に ---- */
+function fitText(g,text,x,y,maxW,size,weight,color,align){
+  var z=size; g.font=weight+" "+z+"px "+FONT;
+  while(g.measureText(text).width>maxW&&z>18){ z-=2; g.font=weight+" "+z+"px "+FONT; }
+  g.fillStyle=color; g.textAlign=align||"left"; g.fillText(text,x,y);
+}
+function boardBox(g,img,x,y,w,h){
+  var k=Math.min(w/img.width,h/img.height), iw=img.width*k, ih=img.height*k, ix=x+(w-iw)/2, iy=y; // 見出しのすぐ下に詰めて置く
+  g.fillStyle="#fbf8ee"; g.strokeStyle="#c9b994"; g.lineWidth=4;
+  g.beginPath(); if(g.roundRect) g.roundRect(ix-14,iy-14,iw+28,ih+28,14); else g.rect(ix-14,iy-14,iw+28,ih+28);
+  g.fill(); g.stroke(); g.drawImage(img,ix,iy,iw,ih);
+}
+function drawHanko(g,x,y,r,text){ // 作品画像に押す判子
+  g.save(); g.translate(x,y); g.rotate(-0.25); g.globalAlpha=0.9;
+  g.fillStyle="rgba(253,254,254,.7)"; g.beginPath(); g.arc(0,0,r,0,Math.PI*2); g.fill();
+  g.strokeStyle="#d8322a"; g.lineWidth=7; g.beginPath(); g.arc(0,0,r-4,0,Math.PI*2); g.stroke();
+  g.lineWidth=3; g.beginPath(); g.arc(0,0,r-16,0,Math.PI*2); g.stroke();
+  g.fillStyle="#d8322a"; g.textAlign="center"; g.textBaseline="middle";
+  var lines=text.split("\n"), fs=lines.length>1?r*0.5:r*0.62; g.font="bold "+Math.round(fs)+"px "+FONT;
+  lines.forEach(function(l,i){ g.fillText(l,0,(i-(lines.length-1)/2)*fs*1.05); });
+  g.restore();
+}
+function makeShare(info){
+  S.lastScore=info.now; S.lastEx=info.ex;
+  var bef=document.createElement("canvas"), aft=document.createElement("canvas");
+  [bef,aft].forEach(function(c){ c.width=cv.width; c.height=cv.height; });
+  drawGlyphs(bef,S.w,true,"#1c2226");                                       // 書き足す前
+  var a=aft.getContext("2d"); drawGuides(a); a.setTransform(1,0,0,1,0,0); a.drawImage(base,0,0); drawStrokes(a); // 書き足した後
+  var W=1080,H=1350, c=document.createElement("canvas"); c.width=W; c.height=H; var g=c.getContext("2d");
+  g.fillStyle="#cfd8dc"; g.fillRect(0,0,W,H);
+  g.textBaseline="alphabetic";
+  fitText(g,"ごまかし書き",60,118,560,72,"bold","#1c2226");
+  if(S.daily||S.custom){
+    var label=S.daily?"今日のお題 #"+S.daily.n:"お題指定"; g.font="bold 36px "+FONT; var lw=g.measureText(label).width+48;
+    g.fillStyle=S.daily?"#d8322a":"#1f5fbf"; g.beginPath(); if(g.roundRect) g.roundRect(W-60-lw,62,lw,66,33); else g.rect(W-60-lw,62,lw,66); g.fill();
+    g.fillStyle="#fff"; g.textAlign="center"; g.fillText(label,W-60-lw/2,108);
+  }
+  fitText(g,"「"+S.w.join("")+"」→「"+S.t.join("")+"」",60,208,620,52,"bold","#1c2226");
+  fitText(g,"無茶度 "+"★".repeat(S.stars)+"☆".repeat(5-S.stars),W-60,208,340,40,"bold","#d8322a","right");
+  fitText(g,"書いてしまった",60,272,400,30,"bold","#55636b");
+  boardBox(g,bef,74,300,932,250);
+  fitText(g,"ごまかした結果",60,612,400,30,"bold","#55636b");
+  boardBox(g,aft,74,640,932,450);
+  fitText(g,"自己評価「"+EXCUSES[info.ex]+"」",60,1168,700,40,"bold","#1c2226");
+  if(BOSS_IMG.complete&&BOSS_IMG.naturalWidth) g.drawImage(BOSS_IMG,58,1190,58,58);
+  fitText(g,"部長「"+info.react+"」",128,1230,640,34,"bold","#1c2226");
+  drawHanko(g,920,700,92,hankoText(info.now));
+  g.textAlign="right"; g.fillStyle="#d8322a"; g.font="bold 150px "+FONT; g.fillText(String(info.now),968,1236);
+  g.font="bold 54px "+FONT; g.fillText("点",1024,1236);
+  fitText(g,"#ごまかし書き　読める？ 読めない？",60,1308,960,34,"bold","#55636b");
+  return c;
+}
+function challengeUrl(w,t){ // 同じお題に挑戦できるリンク（GitHub Pagesで開くと、そのお題から始まる）
+  return location.origin+location.pathname+"?w="+encodeURIComponent(w)+"&t="+encodeURIComponent(t);
+}
+function shareText(){
+  var a=S.daily?"今日のお題 #"+S.daily.n+" ":"";
+  return a+"部長の書き間違い「"+S.w.join("")+"」を「"+S.t.join("")+"」にごまかしました（無茶度★"+S.stars+"・自己評価「"+EXCUSES[S.lastEx]+"」・"+S.lastScore+"点）。読める？ 読めない？ #ごまかし書き\nこのお題に挑戦："+challengeUrl(S.w.join(""),S.t.join(""));
+}
+function shareImage(){
+  if(!S.share) return;
+  var msg=$("shareMsg"), text=shareText();
+  function fallback(){ msg.textContent="保存できないときは、上の画像を長押しして保存してください。"; }
+  S.share.toBlob(function(blob){
+    if(!blob){ fallback(); return; }
+    var file=null; try{ file=new File([blob],"gomakashi.png",{type:"image/png"}); }catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],text:text}).then(function(){ msg.textContent=""; },function(err){ if(err&&err.name==="AbortError") return; fallback(); });
+      return;
+    }
+    try{
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="gomakashi.png";
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
+      msg.textContent="画像を保存しました。保存されないときは、上の画像を長押ししてください。";
+    }catch(e){ fallback(); }
+  },"image/png");
+}
+
+
+/* ---- タイトルムービー：本物の手書き（でまかせ日記 → ごまかし書き）を早回しで再生 ---- */
+var T_REC={"v":1,"w":"でまかせ日記","t":"ごまかし書き","per":3,"guide":{"k":"v","gap":0.24,"t":143529},"suck":{"x":0.446,"y":0.63,"t":211138},"strokes":[{"w":0.045,"p":[[0.338,0.287,23844]]},{"w":0.045,"p":[[0.285,0.343,23992],[0.304,0.361,24152],[0.335,0.361,24152],[0.304,0.361,24153],[0.335,0.361,24153],[0.369,0.361,24167],[0.412,0.361,24167],[0.458,0.358,24183],[0.502,0.358,24183],[0.539,0.355,24200],[0.573,0.352,24200],[0.597,0.352,24217],[0.622,0.352,24217],[0.644,0.352,24233],[0.659,0.352,24233],[0.671,0.352,24250],[0.684,0.355,24267],[0.687,0.37,24283],[0.687,0.383,24300],[0.687,0.395,24317],[0.687,0.407,24333],[0.677,0.42,24350],[0.659,0.429,24366],[0.647,0.432,24383],[0.631,0.438,24383],[0.616,0.441,24400],[0.594,0.444,24400],[0.573,0.448,24417],[0.545,0.448,24417],[0.511,0.448,24433],[0.477,0.448,24433],[0.44,0.448,24450],[0.406,0.435,24450],[0.375,0.426,24466],[0.35,0.417,24466],[0.329,0.41,24483],[0.31,0.404,24483],[0.298,0.401,24500],[0.285,0.398,24516],[0.301,0.398,24600],[0.323,0.398,24600],[0.347,0.398,24616],[0.378,0.401,24616],[0.418,0.401,24633],[0.461,0.401,24633],[0.508,0.401,24650],[0.554,0.401,24650],[0.591,0.401,24666],[0.622,0.392,24666],[0.647,0.386,24683],[0.665,0.38,24683],[0.681,0.377,24699],[0.693,0.373,24699],[0.708,0.373,24716],[0.718,0.386,24783]]},{"w":0.045,"p":[[0.341,0.293,25224],[0.369,0.306,25316],[0.403,0.306,25332],[0.446,0.306,25332],[0.492,0.306,25349],[0.539,0.306,25349],[0.585,0.306,25365],[0.631,0.306,25365],[0.671,0.306,25382],[0.708,0.306,25382],[0.736,0.306,25399],[0.761,0.306,25399],[0.779,0.309,25415],[0.792,0.312,25415],[0.804,0.318,25432],[0.813,0.336,25448],[0.813,0.355,25465],[0.813,0.367,25482],[0.81,0.38,25498],[0.795,0.383,25498],[0.776,0.389,25515],[0.748,0.392,25515],[0.718,0.392,25532],[0.681,0.392,25532],[0.644,0.392,25548],[0.603,0.392,25548],[0.563,0.392,25565],[0.526,0.38,25565],[0.495,0.367,25582],[0.468,0.358,25582],[0.443,0.349,25600],[0.427,0.343,25600],[0.412,0.336,25615],[0.397,0.324,25631],[0.387,0.315,25648],[0.381,0.302,25665],[0.375,0.287,25681],[0.372,0.272,25698],[0.397,0.265,25731],[0.431,0.265,25748],[0.477,0.265,25748],[0.52,0.265,25765],[0.563,0.265,25765],[0.594,0.269,25781],[0.622,0.278,25781],[0.64,0.284,25798],[0.653,0.299,25815],[0.656,0.315,25831],[0.656,0.324,25848]]},{"w":0.045,"p":[[0.795,0.358,26421],[0.724,0.404,26514],[0.711,0.404,26530],[0.693,0.404,26530],[0.671,0.404,26547],[0.647,0.404,26547],[0.628,0.404,26565],[0.606,0.404,26565],[0.585,0.404,26580],[0.569,0.404,26580],[0.551,0.404,26597],[0.529,0.41,26597]]},{"w":0.045,"p":[[0.316,0.673,27105],[0.35,0.691,27179],[0.372,0.71,27196],[0.394,0.728,27196],[0.415,0.756,27213],[0.437,0.781,27213],[0.458,0.806,27229],[0.48,0.833,27229],[0.502,0.858,27247],[0.514,0.88,27247],[0.529,0.898,27262],[0.545,0.914,27262],[0.557,0.926,27279],[0.573,0.932,27296],[0.585,0.932,27330],[0.585,0.917,27346],[0.585,0.898,27362],[0.585,0.88,27379],[0.566,0.867,27395],[0.542,0.858,27396],[0.511,0.846,27412],[0.483,0.833,27412],[0.455,0.821,27429],[0.431,0.812,27429],[0.412,0.806,27446],[0.394,0.799,27446],[0.381,0.796,27462],[0.369,0.793,27479],[0.39,0.793,27562],[0.409,0.793,27562],[0.434,0.793,27579],[0.461,0.793,27579],[0.492,0.793,27595],[0.517,0.793,27595],[0.539,0.793,27612],[0.557,0.802,27612],[0.573,0.812,27629],[0.588,0.824,27646],[0.56,0.833,27712],[0.526,0.818,27712],[0.495,0.793,27729],[0.461,0.775,27729],[0.431,0.753,27745],[0.409,0.738,27745],[0.387,0.722,27762],[0.372,0.716,27762],[0.363,0.707,27779],[0.381,0.713,27845],[0.409,0.735,27845],[0.431,0.756,27862],[0.455,0.778,27862],[0.48,0.796,27878],[0.502,0.812,27878],[0.517,0.824,27895],[0.535,0.836,27895],[0.551,0.846,27912],[0.566,0.855,27928],[0.539,0.843,27978],[0.505,0.815,27995],[0.471,0.784,27995],[0.431,0.747,28011],[0.397,0.719,28011],[0.369,0.701,28030],[0.356,0.688,28030],[0.344,0.685,28047],[0.347,0.698,28078],[0.36,0.719,28096],[0.378,0.744,28096],[0.4,0.772,28111],[0.421,0.793,28111],[0.44,0.815,28128],[0.461,0.84,28128],[0.483,0.858,28145],[0.498,0.873,28145],[0.514,0.889,28161],[0.529,0.901,28161],[0.539,0.91,28178],[0.551,0.92,28194],[0.554,0.917,28262]]},{"w":0.045,"p":[[0.489,0.75,28738],[0.424,0.781,28827],[0.406,0.781,28827],[0.424,0.781,28828],[0.406,0.781,28828],[0.375,0.781,28844],[0.344,0.781,28844],[0.307,0.778,28860],[0.282,0.769,28860],[0.258,0.765,28877],[0.242,0.762,28877],[0.23,0.759,28894],[0.248,0.759,28927],[0.289,0.781,28946],[0.341,0.796,28946],[0.387,0.815,28960],[0.437,0.824,28960],[0.486,0.833,28977],[0.526,0.84,28977],[0.56,0.843,28994],[0.582,0.846,28994],[0.594,0.849,29010],[0.576,0.849,29077],[0.551,0.849,29077],[0.52,0.849,29094],[0.486,0.849,29094],[0.452,0.849,29110],[0.424,0.846,29110],[0.4,0.84,29126],[0.381,0.836,29126],[0.366,0.833,29143],[0.4,0.855,29193],[0.437,0.883,29210],[0.477,0.91,29210],[0.517,0.935,29226],[0.56,0.957,29226],[0.597,0.972,29243],[0.637,0.985,29243],[0.662,0.994,29260],[0.681,0.997,29260],[0.659,0.997,29310],[0.616,0.972,29310],[0.563,0.935,29326],[0.502,0.892,29326],[0.434,0.846,29343],[0.372,0.799,29343],[0.326,0.765,29360],[0.295,0.741,29360],[0.282,0.728,29376],[0.301,0.725,29426],[0.335,0.725,29426],[0.369,0.725,29443],[0.412,0.735,29443],[0.452,0.756,29459],[0.492,0.784,29459],[0.529,0.812,29476],[0.563,0.84,29476],[0.588,0.864,29493],[0.606,0.889,29493],[0.622,0.907,29509],[0.628,0.923,29509],[0.591,0.932,29559],[0.551,0.932,29576],[0.502,0.907,29576],[0.44,0.87,29593],[0.384,0.84,29593],[0.341,0.812,29609],[0.313,0.793,29609],[0.301,0.784,29626],[0.338,0.781,29662],[0.381,0.79,29676],[0.427,0.815,29676],[0.468,0.843,29692],[0.502,0.867,29692],[0.535,0.892,29709],[0.566,0.917,29709],[0.585,0.932,29726],[0.6,0.944,29726],[0.61,0.957,29742],[0.569,0.944,29792],[0.523,0.91,29792],[0.468,0.864,29809],[0.406,0.815,29809],[0.35,0.775,29825],[0.307,0.741,29825],[0.289,0.722,29842],[0.326,0.719,29875],[0.366,0.741,29892],[0.412,0.769,29892],[0.452,0.796,29909],[0.492,0.83,29909],[0.526,0.861,29926],[0.554,0.892,29926],[0.576,0.92,29942],[0.591,0.938,29942],[0.6,0.951,29959],[0.603,0.963,29975],[0.588,0.96,30009],[0.56,0.935,30009],[0.517,0.901,30025],[0.468,0.858,30025],[0.421,0.824,30042],[0.378,0.793,30042],[0.353,0.778,30059],[0.338,0.769,30059],[0.372,0.799,30109],[0.406,0.83,30125],[0.434,0.858,30125],[0.468,0.886,30142],[0.498,0.91,30142],[0.526,0.929,30158],[0.551,0.941,30158],[0.576,0.954,30175],[0.594,0.96,30175],[0.606,0.963,30191],[0.585,0.935,30258],[0.554,0.91,30258],[0.514,0.88,30275],[0.471,0.852,30275],[0.431,0.827,30292],[0.403,0.812,30292],[0.384,0.802,30308],[0.4,0.799,30342],[0.437,0.812,30358],[0.483,0.83,30358],[0.529,0.852,30375],[0.573,0.87,30375],[0.61,0.886,30391],[0.647,0.904,30391],[0.674,0.917,30408],[0.702,0.926,30408],[0.721,0.929,30425],[0.736,0.932,30425],[0.739,0.898,30491]]},{"w":0.045,"p":[[0.331,0.309,32431],[0.357,0.302,32522],[0.335,0.302,32523],[0.357,0.302,32523],[0.382,0.302,32538],[0.408,0.302,32538],[0.436,0.307,32555],[0.461,0.313,32555],[0.487,0.321,32571],[0.508,0.326,32571],[0.527,0.332,32588],[0.544,0.336,32588],[0.557,0.341,32605],[0.568,0.347,32605],[0.576,0.356,32621],[0.576,0.373,32657],[0.559,0.387,32671],[0.54,0.396,32671],[0.523,0.405,32688],[0.504,0.411,32688],[0.485,0.417,32705],[0.465,0.419,32705],[0.446,0.419,32721],[0.425,0.419,32721],[0.402,0.419,32738],[0.382,0.411,32738],[0.359,0.394,32755],[0.338,0.377,32755],[0.318,0.36,32771],[0.299,0.341,32771],[0.282,0.326,32788],[0.269,0.311,32788],[0.259,0.302,32805],[0.287,0.313,32871],[0.308,0.324,32888],[0.333,0.334,32888],[0.359,0.343,32904],[0.389,0.351,32904],[0.421,0.358,32921],[0.453,0.364,32921],[0.489,0.366,32938],[0.525,0.368,32938],[0.555,0.368,32954],[0.58,0.368,32954],[0.597,0.368,32971],[0.576,0.368,33021],[0.551,0.368,33021],[0.525,0.368,33038],[0.491,0.368,33038],[0.457,0.368,33054],[0.423,0.368,33054],[0.389,0.368,33071],[0.357,0.364,33071],[0.323,0.358,33087],[0.297,0.353,33087],[0.274,0.345,33104],[0.257,0.338,33104],[0.244,0.332,33121],[0.233,0.317,33137],[0.231,0.304,33154],[0.231,0.29,33187],[0.248,0.289,33204],[0.269,0.287,33204],[0.297,0.283,33221],[0.333,0.281,33221],[0.368,0.279,33237],[0.404,0.279,33237],[0.438,0.279,33254],[0.466,0.279,33254],[0.489,0.279,33270],[0.508,0.279,33270],[0.521,0.283,33287],[0.521,0.296,33304],[0.514,0.311,33320],[0.5,0.319,33337],[0.485,0.328,33337],[0.466,0.336,33354],[0.446,0.343,33354],[0.427,0.351,33370],[0.404,0.354,33370],[0.382,0.358,33387],[0.359,0.36,33387],[0.336,0.36,33404],[0.314,0.36,33404],[0.297,0.36,33420],[0.284,0.36,33420],[0.274,0.347,33437],[0.276,0.33,33470],[0.289,0.324,33470],[0.312,0.317,33487],[0.342,0.309,33487],[0.376,0.302,33504],[0.416,0.296,33504],[0.455,0.292,33520],[0.489,0.29,33520],[0.519,0.29,33537],[0.542,0.29,33537],[0.557,0.29,33554],[0.566,0.302,33587],[0.564,0.317,33621],[0.553,0.326,33637],[0.54,0.33,33653],[0.517,0.332,33670],[0.499,0.332,33670],[0.48,0.332,33687],[0.459,0.332,33687],[0.438,0.332,33703],[0.419,0.33,33703],[0.401,0.321,33720],[0.382,0.305,33720],[0.365,0.289,33737],[0.355,0.275,33737],[0.344,0.256,33753]]},{"w":0.045,"p":[[0.5,0.805,37473],[0.525,0.846,37498],[0.54,0.871,37514],[0.561,0.899,37514],[0.578,0.931,37531],[0.598,0.959,37531],[0.619,0.986,37548],[0.636,1.01,37548],[0.655,1.031,37564],[0.672,1.048,37564],[0.685,1.059,37581],[0.7,1.065,37597],[0.7,1.05,37631],[0.685,1.037,37631],[0.664,1.025,37647],[0.642,1.012,37647],[0.612,0.995,37664],[0.578,0.982,37664],[0.544,0.965,37681],[0.51,0.948,37681],[0.474,0.933,37697],[0.442,0.916,37697],[0.412,0.899,37714],[0.387,0.882,37714],[0.367,0.869,37731],[0.355,0.86,37731],[0.346,0.852,37747],[0.368,0.844,37897],[0.393,0.844,37914],[0.423,0.844,37914],[0.457,0.844,37930],[0.491,0.844,37930],[0.523,0.844,37947],[0.551,0.846,37947],[0.578,0.852,37964],[0.597,0.856,37964],[0.612,0.86,37980],[0.627,0.867,37997],[0.61,0.875,38064],[0.595,0.875,38064],[0.576,0.875,38080],[0.549,0.875,38080],[0.523,0.871,38097],[0.489,0.86,38097],[0.457,0.85,38114],[0.425,0.835,38114],[0.397,0.822,38130],[0.37,0.809,38130],[0.348,0.797,38147],[0.329,0.784,38147],[0.314,0.775,38164],[0.303,0.76,38180],[0.314,0.754,38230],[0.335,0.754,38230],[0.359,0.758,38247],[0.389,0.769,38247],[0.419,0.782,38264],[0.451,0.797,38264],[0.483,0.812,38280],[0.51,0.826,38280],[0.532,0.841,38297],[0.553,0.856,38297],[0.57,0.865,38313],[0.578,0.877,38313],[0.57,0.888,38363],[0.555,0.888,38380],[0.54,0.888,38380],[0.521,0.882,38400],[0.5,0.871,38400],[0.478,0.86,38413],[0.45,0.85,38413],[0.423,0.837,38430],[0.399,0.826,38430],[0.37,0.812,38447],[0.348,0.803,38447],[0.327,0.795,38463],[0.314,0.79,38463],[0.325,0.784,38530],[0.344,0.784,38546],[0.367,0.799,38546],[0.395,0.814,38563],[0.425,0.837,38563],[0.455,0.858,38580],[0.487,0.88,38580],[0.514,0.899,38596],[0.536,0.922,38596],[0.553,0.941,38613],[0.564,0.956,38613],[0.57,0.969,38629],[0.559,0.98,38665],[0.538,0.98,38679],[0.517,0.967,38679],[0.491,0.944,38697],[0.465,0.92,38697],[0.438,0.893,38713],[0.412,0.865,38713],[0.387,0.841,38729],[0.367,0.822,38729],[0.355,0.811,38746],[0.344,0.801,38763],[0.365,0.807,38829],[0.384,0.812,38846],[0.406,0.82,38846],[0.434,0.828,38862],[0.463,0.837,38862],[0.495,0.843,38879],[0.527,0.85,38879],[0.559,0.856,38896],[0.591,0.865,38896],[0.623,0.873,38912],[0.655,0.884,38912],[0.687,0.895,38929],[0.717,0.905,38929],[0.749,0.914,38946],[0.776,0.926,38946],[0.796,0.933,38962],[0.811,0.939,38962],[0.779,0.942,39012],[0.751,0.935,39012],[0.721,0.927,39029],[0.691,0.92,39029],[0.664,0.914,39046],[0.636,0.909,39046],[0.61,0.907,39062],[0.583,0.905,39062],[0.559,0.903,39079],[0.532,0.901,39079],[0.508,0.899,39095],[0.485,0.899,39095],[0.459,0.897,39112],[0.436,0.893,39112],[0.412,0.89,39129],[0.389,0.884,39129],[0.37,0.878,39145],[0.355,0.871,39145],[0.342,0.865,39162],[0.335,0.856,39179],[0.348,0.856,39212],[0.361,0.856,39229],[0.382,0.856,39229],[0.408,0.856,39245],[0.446,0.856,39245],[0.487,0.856,39262],[0.531,0.856,39262],[0.576,0.861,39279],[0.619,0.865,39279],[0.659,0.873,39295],[0.689,0.878,39295],[0.711,0.886,39312],[0.725,0.892,39312],[0.71,0.899,39362],[0.693,0.899,39362],[0.67,0.89,39378]]},{"w":0.045,"p":[[0.63,0.882,39869],[0.649,0.893,39945],[0.674,0.893,39961],[0.689,0.899,39961],[0.704,0.903,39978],[0.719,0.91,39978],[0.736,0.918,39994],[0.753,0.924,39994],[0.774,0.927,40011],[0.791,0.929,40011],[0.804,0.931,40027],[0.821,0.931,40044],[0.793,0.931,40077],[0.768,0.927,40094],[0.742,0.922,40094],[0.713,0.916,40111],[0.685,0.91,40111],[0.659,0.907,40127],[0.632,0.905,40127],[0.612,0.903,40144],[0.593,0.901,40144],[0.578,0.901,40161],[0.6,0.901,40227],[0.617,0.901,40244],[0.634,0.903,40244],[0.655,0.905,40261],[0.674,0.907,40261],[0.695,0.907,40277],[0.713,0.907,40277],[0.73,0.907,40294],[0.747,0.907,40310],[0.727,0.907,40361],[0.708,0.907,40361],[0.687,0.907,40377],[0.664,0.907,40377],[0.647,0.907,40394],[0.63,0.907,40394],[0.617,0.907,40410],[0.6,0.907,40427],[0.583,0.901,40594],[0.566,0.901,40594],[0.544,0.901,40610],[0.521,0.901,40610],[0.497,0.901,40627],[0.472,0.901,40627],[0.448,0.899,40643],[0.427,0.895,40643],[0.406,0.89,40660],[0.391,0.886,40660],[0.372,0.882,40677],[0.359,0.878,40677],[0.346,0.875,40693],[0.323,0.869,40710],[0.312,0.863,40726],[0.304,0.852,40743],[0.303,0.833,40760],[0.303,0.82,40776],[0.303,0.807,40776],[0.303,0.79,40793],[0.301,0.775,40793],[0.299,0.762,40810],[0.295,0.746,40810],[0.286,0.726,40826],[0.278,0.709,40843],[0.297,0.716,40926],[0.318,0.726,40926],[0.342,0.739,40943],[0.365,0.748,40943],[0.387,0.76,40959],[0.406,0.769,40959],[0.425,0.777,40976],[0.444,0.784,40976],[0.457,0.794,40993],[0.474,0.801,40993],[0.487,0.809,41009],[0.5,0.814,41009],[0.512,0.822,41026],[0.523,0.828,41026],[0.536,0.835,41043],[0.517,0.837,41176],[0.504,0.835,41176],[0.487,0.833,41193],[0.468,0.829,41193],[0.448,0.826,41209],[0.429,0.822,41209],[0.41,0.818,41226],[0.397,0.814,41226],[0.38,0.812,41243],[0.359,0.807,41259],[0.348,0.801,41259],[0.333,0.797,41276],[0.344,0.792,41392],[0.365,0.805,41409],[0.376,0.812,41409],[0.391,0.824,41425],[0.404,0.831,41425],[0.419,0.839,41442],[0.436,0.844,41442],[0.453,0.848,41459],[0.468,0.85,41459],[0.487,0.854,41476],[0.47,0.856,41542],[0.453,0.856,41559],[0.433,0.856,41559],[0.406,0.856,41575]]},{"w":0.045,"p":[[0.335,1.316,47176],[0.342,1.372,47318],[0.342,1.385,47318],[0.342,1.372,47318],[0.342,1.385,47318],[0.342,1.408,47334],[0.342,1.431,47334],[0.342,1.459,47350],[0.342,1.485,47350],[0.342,1.512,47367],[0.342,1.538,47367],[0.342,1.561,47384],[0.342,1.585,47384],[0.342,1.606,47401],[0.344,1.629,47401],[0.344,1.645,47417],[0.346,1.664,47417],[0.346,1.679,47434],[0.35,1.696,47450],[0.35,1.681,47517],[0.35,1.662,47517],[0.35,1.64,47534],[0.35,1.612,47534],[0.346,1.581,47550],[0.34,1.549,47550],[0.335,1.512,47567],[0.331,1.478,47567],[0.325,1.444,47584],[0.319,1.41,47584],[0.314,1.38,47600],[0.308,1.348,47600],[0.303,1.319,47617],[0.299,1.293,47617],[0.297,1.27,47633],[0.295,1.25,47633],[0.295,1.235,47650],[0.295,1.221,47650],[0.301,1.25,47717],[0.306,1.276,47717],[0.31,1.31,47734],[0.312,1.348,47734],[0.314,1.389,47750],[0.314,1.433,47750],[0.314,1.476,47766],[0.314,1.515,47766],[0.314,1.555,47783],[0.314,1.589,47783],[0.314,1.619,47800],[0.314,1.644,47800],[0.314,1.666,47816],[0.314,1.681,47816],[0.314,1.696,47833],[0.314,1.683,47933],[0.314,1.668,47950],[0.314,1.644,47950],[0.314,1.613,47966],[0.314,1.576,47966],[0.314,1.534,47983],[0.312,1.495,47983],[0.306,1.457,48000],[0.301,1.423,48000],[0.297,1.395,48016],[0.293,1.37,48016],[0.291,1.35,48033],[0.289,1.336,48033],[0.289,1.323,48049],[0.289,1.336,48116],[0.289,1.357,48133],[0.289,1.382,48133],[0.293,1.41,48149],[0.299,1.44,48149],[0.301,1.47,48166],[0.303,1.504,48166],[0.303,1.536,48183],[0.303,1.568,48183],[0.303,1.598,48199],[0.303,1.63,48199],[0.303,1.659,48216],[0.304,1.685,48216],[0.306,1.71,48233],[0.306,1.727,48233],[0.308,1.744,48249],[0.308,1.719,48299],[0.308,1.693,48316]]},{"w":0.045,"p":[[0.352,1.218,48471],[0.327,1.244,48532],[0.327,1.261,48549],[0.327,1.287,48549],[0.327,1.316,48566],[0.325,1.348,48566],[0.321,1.382,48582],[0.316,1.416,48582],[0.312,1.448,48599],[0.308,1.476,48599],[0.304,1.506,48616],[0.303,1.531,48616],[0.301,1.555,48632],[0.301,1.576,48632],[0.301,1.595,48649],[0.301,1.615,48665],[0.301,1.629,48699],[0.301,1.642,48715],[0.306,1.666,48732],[0.312,1.681,48749],[0.316,1.696,48749],[0.321,1.713,48765],[0.329,1.73,48765],[0.335,1.747,48782],[0.338,1.764,48782],[0.344,1.779,48799],[0.35,1.793,48799],[0.355,1.804,48815],[0.365,1.817,48832],[0.378,1.823,48865],[0.395,1.823,48882],[0.414,1.823,48898],[0.434,1.823,48915],[0.448,1.823,48932],[0.47,1.823,48948],[0.495,1.823,48965],[0.515,1.823,48982],[0.536,1.823,48998],[0.553,1.823,49015],[0.57,1.823,49031],[0.583,1.821,49065],[0.593,1.809,49081],[0.598,1.794,49115],[0.61,1.779,49148],[0.617,1.774,49148]]},{"w":0.045,"p":[[0.348,1.289,50838],[0.327,1.319,50862],[0.327,1.34,50879],[0.323,1.365,50879],[0.319,1.391,50896],[0.318,1.421,50896],[0.316,1.449,50912],[0.316,1.478,50912],[0.316,1.506,50929],[0.316,1.532,50929],[0.316,1.557,50946],[0.316,1.58,50946],[0.316,1.6,50962],[0.316,1.619,50962],[0.318,1.638,50979],[0.325,1.661,50996],[0.329,1.674,51012],[0.318,1.666,51096],[0.312,1.653,51096],[0.303,1.638,51112],[0.293,1.613,51112],[0.286,1.583,51129],[0.276,1.551,51129],[0.269,1.515,51145],[0.265,1.48,51145],[0.261,1.448,51162],[0.259,1.419,51162],[0.259,1.395,51179],[0.259,1.38,51179],[0.259,1.365,51195],[0.259,1.38,51262],[0.259,1.408,51279],[0.259,1.433,51295],[0.261,1.465,51295],[0.265,1.498,51312],[0.269,1.532,51312],[0.272,1.568,51328],[0.276,1.6,51328],[0.278,1.63,51345],[0.28,1.655,51345],[0.282,1.676,51362],[0.284,1.689,51362],[0.284,1.706,51378],[0.284,1.691,51445],[0.284,1.676,51462],[0.284,1.649,51462],[0.284,1.612,51478],[0.284,1.564,51478],[0.284,1.512,51495],[0.289,1.457,51495],[0.295,1.41,51511],[0.301,1.37,51511],[0.303,1.338,51528],[0.303,1.321,51528],[0.303,1.336,51611],[0.303,1.35,51611],[0.303,1.372,51628],[0.303,1.402,51628],[0.304,1.44,51645],[0.308,1.482,51645],[0.312,1.527,51661],[0.316,1.57,51661],[0.319,1.612,51678],[0.321,1.647,51678],[0.323,1.681,51694],[0.325,1.706,51694],[0.325,1.723,51711],[0.323,1.708,51761],[0.314,1.693,51778],[0.304,1.678,51778],[0.297,1.657,51794],[0.289,1.632,51794],[0.289,1.591,51811]]},{"w":0.045,"p":[[0.355,1.299,51868],[0.325,1.318,51961],[0.325,1.344,51961],[0.325,1.318,51962],[0.325,1.344,51962],[0.323,1.38,51978],[0.318,1.419,51978],[0.312,1.459,51994],[0.308,1.497,51994],[0.306,1.534,52011],[0.306,1.566,52011],[0.306,1.598,52027],[0.306,1.627,52027],[0.306,1.653,52044],[0.306,1.678,52044],[0.306,1.696,52061],[0.306,1.717,52061],[0.31,1.734,52077],[0.314,1.751,52077],[0.318,1.764,52094],[0.321,1.791,52110],[0.323,1.806,52110],[0.325,1.819,52127],[0.327,1.832,52127],[0.329,1.845,52144],[0.333,1.864,52160],[0.335,1.883,52177],[0.342,1.898,52194],[0.357,1.9,52244]]},{"w":0.045,"p":[[0.363,1.269,52435],[0.34,1.295,52460],[0.34,1.316,52476],[0.34,1.34,52476],[0.34,1.368,52493],[0.338,1.395,52493],[0.336,1.423,52510],[0.335,1.451,52510],[0.335,1.476,52527],[0.335,1.502,52527],[0.335,1.527,52543],[0.335,1.549,52543],[0.335,1.572,52560],[0.335,1.593,52560],[0.335,1.612,52577],[0.335,1.63,52577],[0.335,1.645,52593],[0.335,1.661,52593],[0.336,1.679,52610],[0.346,1.689,52626],[0.359,1.698,52660],[0.37,1.708,52676],[0.384,1.721,52693],[0.399,1.732,52710],[0.414,1.745,52726],[0.429,1.759,52743],[0.442,1.766,52760],[0.455,1.774,52776],[0.468,1.777,52793],[0.485,1.787,52810],[0.504,1.796,52826],[0.521,1.811,52843],[0.532,1.817,52843],[0.542,1.826,52860],[0.551,1.836,52860],[0.559,1.845,52876],[0.566,1.855,52876],[0.581,1.866,52893],[0.593,1.875,52910],[0.61,1.879,52943],[0.625,1.879,52976],[0.64,1.874,52993],[0.651,1.864,52993],[0.662,1.858,53009],[0.676,1.847,53009],[0.689,1.838,53026],[0.702,1.826,53026],[0.715,1.817,53043],[0.727,1.809,53043],[0.742,1.794,53059],[0.751,1.781,53076],[0.757,1.77,53109],[0.757,1.762,53193]]},{"w":0.045,"p":[[0.834,1.71,53650],[0.785,1.734,53776],[0.779,1.751,53792],[0.764,1.768,53808],[0.753,1.776,53808],[0.738,1.787,53825],[0.725,1.798,53825],[0.706,1.809,53841],[0.689,1.821,53841],[0.674,1.832,53858],[0.657,1.843,53858],[0.644,1.853,53875],[0.63,1.862,53875],[0.617,1.87,53892],[0.604,1.877,53892],[0.593,1.885,53908],[0.58,1.892,53908],[0.566,1.896,53925],[0.553,1.898,53925],[0.54,1.9,53941],[0.527,1.9,53941],[0.514,1.9,53958],[0.493,1.9,53975],[0.474,1.892,53991],[0.461,1.885,54008],[0.446,1.879,54025],[0.433,1.877,54041],[0.416,1.877,54058],[0.401,1.877,54074],[0.382,1.877,54091],[0.363,1.877,54108],[0.344,1.872,54124],[0.329,1.86,54141],[0.314,1.843,54158],[0.306,1.819,54174],[0.304,1.804,54191],[0.303,1.787,54191],[0.303,1.766,54207],[0.303,1.745,54207],[0.303,1.725,54224],[0.301,1.708,54224],[0.301,1.691,54241],[0.301,1.67,54257],[0.301,1.659,54274]]},{"w":0.045,"p":[[0.325,1.282,56260],[0.323,1.306,56321],[0.323,1.293,56322],[0.323,1.306,56322],[0.329,1.323,56338],[0.335,1.338,56338],[0.338,1.353,56355],[0.342,1.368,56355],[0.344,1.382,56371],[0.346,1.399,56371],[0.346,1.414,56388],[0.346,1.431,56388],[0.346,1.449,56405],[0.346,1.468,56405],[0.346,1.493,56421],[0.346,1.515,56421],[0.346,1.54,56438],[0.346,1.563,56438],[0.344,1.585,56454],[0.342,1.604,56454],[0.34,1.625,56471],[0.338,1.642,56471],[0.336,1.664,56487],[0.336,1.681,56504],[0.336,1.694,56521],[0.336,1.711,56537],[0.336,1.73,56554],[0.336,1.749,56571],[0.342,1.768,56587],[0.353,1.785,56604],[0.367,1.804,56621],[0.374,1.813,56637],[0.387,1.826,56654],[0.402,1.842,56670],[0.416,1.853,56687],[0.425,1.86,56704],[0.434,1.868,56720],[0.446,1.874,56804],[0.455,1.881,56837],[0.47,1.887,56870],[0.485,1.887,56887],[0.506,1.887,56905],[0.525,1.887,56920],[0.548,1.887,56937],[0.564,1.887,56954],[0.585,1.887,56970],[0.604,1.887,56987],[0.625,1.887,57004],[0.64,1.887,57020],[0.653,1.887,57037],[0.67,1.887,57054],[0.683,1.887,57070],[0.695,1.879,57087],[0.704,1.87,57103],[0.713,1.862,57103],[0.727,1.845,57120],[0.736,1.836,57137],[0.745,1.826,57137],[0.753,1.817,57153],[0.76,1.808,57153],[0.77,1.798,57170],[0.781,1.781,57186],[0.789,1.77,57203],[0.796,1.757,57220],[0.796,1.753,57236]]},{"w":0.045,"p":[[1.249,1.172,84090],[1.281,1.184,84196],[1.303,1.184,84213],[1.316,1.184,84230],[1.335,1.184,84230],[1.352,1.184,84246],[1.371,1.184,84246],[1.39,1.184,84263],[1.405,1.184,84263],[1.42,1.184,84279],[1.437,1.184,84279],[1.45,1.184,84296],[1.467,1.186,84296],[1.482,1.186,84313],[1.497,1.188,84313],[1.512,1.188,84329],[1.528,1.189,84329],[1.543,1.189,84346],[1.558,1.189,84346],[1.571,1.189,84362],[1.584,1.189,84362],[1.597,1.189,84379],[1.612,1.189,84379],[1.633,1.189,84396],[1.656,1.189,84412],[1.671,1.189,84429],[1.684,1.193,84446],[1.693,1.201,84462],[1.703,1.208,84479],[1.709,1.223,84512],[1.716,1.235,84546],[1.722,1.246,84579],[1.729,1.257,84612],[1.737,1.27,84645],[1.741,1.287,84679],[1.742,1.302,84696],[1.742,1.316,84712],[1.742,1.331,84729],[1.744,1.344,84745],[1.746,1.357,84762],[1.75,1.372,84779],[1.752,1.385,84795],[1.754,1.4,84812],[1.756,1.414,84828],[1.759,1.419,84845]]},{"w":0.045,"p":[[1.077,1.293,87179],[1.104,1.299,87258],[1.126,1.299,87275],[1.139,1.299,87291],[1.153,1.299,87291],[1.169,1.299,87308],[1.188,1.299,87308],[1.211,1.299,87325],[1.235,1.299,87325],[1.258,1.297,87342],[1.281,1.295,87342],[1.303,1.295,87358],[1.32,1.295,87358],[1.339,1.295,87375],[1.354,1.295,87375],[1.369,1.295,87391],[1.384,1.295,87391],[1.398,1.295,87408],[1.413,1.297,87408],[1.428,1.302,87425],[1.443,1.306,87425],[1.46,1.31,87441],[1.477,1.312,87441],[1.492,1.314,87458],[1.509,1.316,87458],[1.524,1.318,87475],[1.539,1.318,87475],[1.556,1.318,87491],[1.571,1.318,87491],[1.584,1.318,87508],[1.599,1.318,87508],[1.612,1.318,87524],[1.635,1.318,87541],[1.648,1.318,87541],[1.669,1.318,87558],[1.693,1.318,87575],[1.714,1.318,87591],[1.727,1.318,87608],[1.746,1.319,87624],[1.765,1.321,87641],[1.786,1.323,87658],[1.805,1.323,87674],[1.825,1.325,87691],[1.846,1.325,87707],[1.865,1.327,87724],[1.878,1.329,87741],[1.886,1.331,87757]]},{"w":0.045,"p":[[1.266,1.451,88299],[1.3,1.449,88407],[1.324,1.449,88423],[1.339,1.449,88423],[1.354,1.449,88440],[1.371,1.449,88440],[1.388,1.449,88456],[1.401,1.449,88456],[1.416,1.449,88473],[1.43,1.449,88473],[1.443,1.449,88490],[1.456,1.449,88490],[1.48,1.449,88506],[1.503,1.449,88524],[1.516,1.449,88540],[1.529,1.449,88540],[1.543,1.449,88556],[1.558,1.449,88556],[1.571,1.449,88573],[1.584,1.449,88573],[1.599,1.449,88589],[1.612,1.449,88589],[1.631,1.449,88606],[1.646,1.449,88623],[1.661,1.449,88656],[1.676,1.449,88673],[1.697,1.449,88689],[1.716,1.449,88706],[1.735,1.449,88723],[1.75,1.449,88739],[1.765,1.449,88756],[1.767,1.449,88772]]},{"w":0.045,"p":[[1.475,1.174,89380],[1.497,1.225,89505],[1.497,1.248,89521],[1.501,1.27,89538],[1.503,1.286,89538],[1.505,1.299,89555],[1.507,1.314,89555],[1.507,1.329,89571],[1.507,1.344,89571],[1.507,1.363,89588],[1.507,1.38,89588],[1.509,1.399,89605],[1.511,1.419,89605],[1.512,1.436,89621],[1.514,1.453,89621],[1.516,1.468,89638],[1.52,1.485,89638],[1.524,1.5,89655],[1.528,1.525,89671],[1.531,1.546,89688],[1.535,1.559,89704],[1.535,1.576,89755],[1.535,1.593,89788],[1.535,1.61,89804],[1.537,1.623,89837],[1.539,1.634,89887]]},{"w":0.045,"p":[[1.122,1.647,91393],[1.149,1.666,91519],[1.164,1.666,91519],[1.149,1.666,91519],[1.164,1.666,91519],[1.181,1.666,91535],[1.202,1.666,91535],[1.222,1.666,91551],[1.247,1.666,91551],[1.269,1.666,91568],[1.292,1.666,91568],[1.313,1.666,91585],[1.335,1.666,91585],[1.352,1.666,91601],[1.371,1.666,91601],[1.39,1.666,91618],[1.405,1.666,91618],[1.424,1.666,91635],[1.441,1.666,91635],[1.456,1.666,91651],[1.473,1.672,91651],[1.488,1.679,91668],[1.505,1.685,91668],[1.524,1.693,91685],[1.539,1.7,91685],[1.556,1.706,91701],[1.571,1.71,91701],[1.588,1.713,91718],[1.605,1.717,91718],[1.618,1.719,91735],[1.633,1.721,91735],[1.65,1.721,91751],[1.675,1.721,91768],[1.688,1.721,91768],[1.701,1.721,91785],[1.718,1.719,91801],[1.739,1.711,91818],[1.758,1.708,91835],[1.778,1.704,91851],[1.795,1.7,91868],[1.816,1.698,91884],[1.833,1.698,91901],[1.85,1.696,91918],[1.865,1.693,91934],[1.886,1.689,91951],[1.899,1.685,91968],[1.916,1.679,91984],[1.927,1.672,92001],[1.938,1.666,92017],[1.95,1.659,92051],[1.955,1.655,92067]]},{"w":0.045,"p":[[1.224,1.774,92591],[1.239,1.794,92667],[1.239,1.811,92667],[1.239,1.794,92668],[1.239,1.811,92668],[1.239,1.826,92683],[1.243,1.847,92683],[1.247,1.866,92700],[1.252,1.885,92700],[1.258,1.904,92716],[1.264,1.919,92716],[1.267,1.934,92733],[1.271,1.947,92733],[1.279,1.968,92751],[1.284,1.983,92766],[1.286,1.998,92866],[1.286,2.011,92899],[1.286,2.019,92933]]},{"w":0.045,"p":[[1.239,1.781,93124],[1.258,1.781,93215],[1.281,1.781,93232],[1.294,1.781,93232],[1.309,1.781,93249],[1.324,1.781,93249],[1.341,1.781,93266],[1.358,1.781,93266],[1.381,1.776,93282],[1.399,1.772,93282],[1.418,1.766,93299],[1.439,1.76,93299],[1.454,1.757,93315],[1.473,1.755,93315],[1.486,1.753,93332],[1.503,1.753,93332],[1.518,1.753,93349],[1.531,1.753,93349],[1.556,1.753,93365],[1.575,1.755,93382],[1.586,1.76,93398],[1.597,1.766,93398],[1.616,1.774,93415],[1.635,1.779,93432],[1.654,1.783,93448],[1.669,1.785,93465],[1.686,1.785,93482],[1.701,1.785,93515],[1.716,1.785,93548],[1.725,1.794,93598],[1.733,1.808,93632],[1.735,1.821,93682],[1.735,1.84,93715],[1.735,1.86,93731],[1.735,1.881,93748],[1.735,1.898,93765],[1.735,1.915,93798],[1.735,1.926,93815]]},{"w":0.045,"p":[[1.237,1.973,94022],[1.258,1.949,94098],[1.275,1.949,94098],[1.258,1.949,94099],[1.275,1.949,94099],[1.296,1.949,94115],[1.318,1.949,94115],[1.345,1.949,94131],[1.371,1.949,94131],[1.396,1.949,94147],[1.416,1.949,94147],[1.437,1.949,94164],[1.452,1.949,94164],[1.469,1.949,94181],[1.482,1.951,94181],[1.507,1.958,94197],[1.52,1.962,94214],[1.533,1.966,94214],[1.546,1.968,94231],[1.561,1.97,94231],[1.575,1.972,94247],[1.588,1.972,94247],[1.601,1.972,94264],[1.622,1.972,94281],[1.641,1.972,94297],[1.656,1.972,94314],[1.667,1.962,94364],[1.68,1.956,94380],[1.697,1.951,94397],[1.71,1.949,94414],[1.731,1.949,94430]]},{"w":0.045,"p":[[1.439,1.144,95271],[1.45,1.152,95397],[1.45,1.165,95397],[1.45,1.152,95398],[1.45,1.165,95398],[1.45,1.182,95412],[1.452,1.197,95412],[1.454,1.212,95429],[1.456,1.225,95429],[1.458,1.238,95445],[1.462,1.259,95462],[1.465,1.28,95479],[1.469,1.299,95495],[1.471,1.318,95512],[1.475,1.335,95528],[1.477,1.348,95545],[1.479,1.363,95562],[1.479,1.368,95579]]},{"w":0.045,"p":[[1.42,1.116,96320],[1.431,1.137,96444],[1.441,1.146,96444],[1.431,1.137,96445],[1.441,1.146,96445],[1.448,1.159,96460],[1.458,1.169,96460],[1.463,1.182,96477],[1.471,1.193,96477],[1.477,1.206,96495],[1.484,1.229,96510],[1.486,1.242,96510],[1.492,1.267,96527],[1.494,1.28,96544],[1.497,1.293,96544],[1.503,1.316,96560],[1.507,1.329,96577],[1.514,1.351,96594],[1.518,1.365,96594],[1.524,1.378,96610],[1.531,1.399,96627],[1.539,1.421,96644],[1.546,1.436,96660],[1.554,1.451,96677],[1.558,1.465,96694],[1.561,1.482,96710],[1.561,1.498,96744],[1.561,1.512,96760],[1.561,1.525,96777],[1.563,1.542,96793],[1.563,1.551,96826]]},{"w":0.045,"p":[[1.226,1.161,98897],[1.266,1.163,99024],[1.286,1.163,99040],[1.3,1.163,99040],[1.324,1.163,99056],[1.339,1.163,99073],[1.352,1.163,99073],[1.369,1.163,99090],[1.384,1.163,99090],[1.399,1.163,99106],[1.416,1.163,99106],[1.433,1.163,99123],[1.448,1.163,99123],[1.463,1.163,99140],[1.48,1.165,99140],[1.496,1.167,99156],[1.511,1.167,99156],[1.528,1.169,99173],[1.543,1.169,99173],[1.558,1.171,99189],[1.571,1.171,99189],[1.584,1.171,99206],[1.597,1.172,99206],[1.614,1.174,99223],[1.627,1.178,99256],[1.637,1.186,99289],[1.652,1.189,99323],[1.667,1.195,99339],[1.682,1.203,99356],[1.697,1.21,99373],[1.707,1.221,99406],[1.707,1.235,99472],[1.703,1.248,99539],[1.703,1.267,99572],[1.703,1.287,99589],[1.707,1.31,99606],[1.709,1.333,99622],[1.712,1.35,99639],[1.716,1.363,99656],[1.722,1.374,99689],[1.727,1.376,99705]]},{"w":0.045,"p":[[1.26,1.772,102043],[1.262,1.791,102085],[1.262,1.811,102102],[1.262,1.832,102102],[1.262,1.858,102119],[1.262,1.881,102119],[1.262,1.904,102135],[1.26,1.926,102135],[1.258,1.945,102152],[1.256,1.958,102152],[1.254,1.972,102168],[1.252,1.985,102185]]},{"w":0.045,"p":[[1.252,1.793,102409],[1.271,1.793,102518],[1.288,1.793,102518],[1.305,1.793,102535],[1.322,1.793,102535],[1.343,1.793,102551],[1.364,1.793,102551],[1.386,1.793,102568],[1.407,1.793,102568],[1.43,1.791,102584],[1.448,1.789,102584],[1.469,1.787,102601],[1.486,1.785,102601],[1.501,1.783,102617],[1.518,1.783,102617],[1.541,1.783,102634],[1.56,1.783,102651],[1.575,1.783,102668],[1.595,1.783,102684],[1.618,1.783,102701],[1.631,1.783,102717],[1.646,1.783,102717],[1.661,1.785,102734],[1.676,1.785,102734],[1.693,1.785,102751],[1.707,1.787,102751],[1.722,1.789,102767],[1.737,1.791,102767],[1.759,1.794,102784],[1.773,1.796,102801],[1.79,1.802,102817],[1.807,1.809,102834],[1.82,1.817,102850],[1.829,1.826,102867],[1.822,1.84,102917],[1.812,1.847,102934],[1.803,1.86,102950],[1.793,1.875,102967],[1.786,1.892,102984],[1.78,1.904,103000],[1.778,1.911,103017]]},{"w":0.045,"p":[[1.271,1.985,103391],[1.303,1.938,103467],[1.328,1.938,103484],[1.343,1.938,103484],[1.358,1.938,103499],[1.377,1.938,103499],[1.396,1.938,103516],[1.416,1.938,103516],[1.437,1.938,103533],[1.456,1.938,103533],[1.477,1.938,103549],[1.496,1.938,103549],[1.516,1.938,103566],[1.533,1.938,103566],[1.55,1.941,103583],[1.565,1.943,103583],[1.578,1.945,103599],[1.594,1.947,103599],[1.607,1.947,103616],[1.629,1.947,103633],[1.652,1.947,103649],[1.667,1.947,103666],[1.68,1.947,103683],[1.682,1.947,103699]]},{"w":0.045,"p":[[2.371,1.256,119783],[2.39,1.253,119841],[2.406,1.253,119858],[2.424,1.253,119875],[2.441,1.254,119891],[2.46,1.259,119908],[2.479,1.264,119924],[2.5,1.266,119941],[2.52,1.269,119958],[2.538,1.27,119974],[2.552,1.27,119991],[2.569,1.27,120024],[2.584,1.27,120057],[2.598,1.27,120091],[2.612,1.27,120107],[2.624,1.269,120124]]},{"w":0.045,"p":[[2.287,1.277,120348],[2.301,1.279,120374],[2.315,1.279,120390],[2.33,1.279,120390],[2.344,1.281,120407],[2.357,1.282,120407],[2.37,1.284,120424],[2.383,1.286,120424],[2.396,1.288,120440],[2.409,1.289,120440],[2.425,1.29,120457],[2.439,1.29,120457],[2.457,1.29,120474],[2.476,1.29,120474],[2.495,1.29,120490],[2.515,1.289,120490],[2.533,1.284,120507],[2.548,1.281,120507],[2.564,1.278,120523],[2.584,1.272,120540],[2.595,1.266,120557],[2.595,1.265,120573]]},{"w":0.045,"p":[[2.312,1.295,120799],[2.333,1.281,120840],[2.357,1.281,120856],[2.371,1.281,120873],[2.399,1.279,120890],[2.413,1.278,120890],[2.428,1.278,120906],[2.444,1.277,120906],[2.463,1.276,120923],[2.482,1.275,120923],[2.5,1.273,120939],[2.519,1.272,120939],[2.535,1.271,120956],[2.55,1.27,120956],[2.564,1.269,120973],[2.585,1.266,120989],[2.601,1.265,121006],[2.602,1.264,121023]]},{"w":0.045,"p":[[2.25,1.307,121216],[2.28,1.286,121256],[2.295,1.286,121256],[2.28,1.286,121256],[2.295,1.286,121256],[2.311,1.285,121272],[2.327,1.283,121272],[2.343,1.282,121289],[2.358,1.281,121289],[2.374,1.279,121306],[2.389,1.278,121306],[2.405,1.277,121322],[2.42,1.277,121322],[2.437,1.276,121339],[2.452,1.275,121339],[2.468,1.273,121356],[2.484,1.272,121356],[2.5,1.271,121372],[2.515,1.27,121372],[2.54,1.267,121391],[2.557,1.266,121406],[2.571,1.266,121422],[2.586,1.264,121455],[2.604,1.261,121473],[2.62,1.259,121489],[2.64,1.257,121505]]},{"w":0.045,"p":[[2.382,1.265,121882],[2.397,1.263,121921],[2.42,1.263,121939],[2.444,1.263,121955],[2.457,1.263,121971],[2.482,1.261,121988],[2.495,1.26,121988],[2.509,1.259,122005],[2.522,1.259,122005],[2.535,1.258,122021],[2.559,1.258,122038],[2.578,1.258,122055],[2.593,1.258,122071],[2.61,1.258,122088],[2.617,1.258,122104]]},{"w":0.045,"p":[[2.292,1.497,122679],[2.312,1.5,122720],[2.327,1.5,122737],[2.346,1.5,122754],[2.368,1.5,122770],[2.393,1.497,122787],[2.407,1.491,122803],[2.42,1.484,122803],[2.433,1.477,122820],[2.445,1.472,122820],[2.457,1.465,122836],[2.478,1.455,122853],[2.497,1.447,122870],[2.514,1.443,122886],[2.526,1.441,122903],[2.539,1.441,122936],[2.538,1.441,122970]]},{"w":0.045,"p":[[2.222,1.523,123077],[2.25,1.506,123103],[2.264,1.506,123119],[2.279,1.504,123119],[2.293,1.5,123136],[2.305,1.497,123136],[2.319,1.493,123153],[2.331,1.49,123153],[2.345,1.486,123169],[2.358,1.482,123169],[2.371,1.479,123186],[2.384,1.475,123186],[2.397,1.473,123202],[2.411,1.469,123202],[2.424,1.465,123219],[2.437,1.46,123219],[2.449,1.456,123236],[2.462,1.453,123236],[2.484,1.446,123252],[2.506,1.442,123269],[2.525,1.44,123286],[2.541,1.44,123302],[2.547,1.44,123319]]},{"w":0.045,"p":[[2.244,1.525,123476],[2.266,1.505,123503],[2.285,1.501,123519],[2.298,1.499,123536],[2.31,1.494,123536],[2.323,1.491,123552],[2.336,1.487,123552],[2.349,1.484,123569],[2.362,1.48,123569],[2.377,1.477,123585],[2.39,1.473,123585],[2.405,1.471,123602],[2.418,1.467,123602],[2.431,1.463,123619],[2.444,1.461,123619],[2.458,1.459,123635],[2.472,1.456,123635],[2.487,1.454,123652],[2.501,1.453,123652],[2.515,1.452,123669],[2.529,1.45,123669],[2.544,1.449,123685],[2.557,1.448,123685],[2.571,1.448,123702],[2.597,1.447,123719],[2.622,1.447,123735],[2.643,1.447,123752],[2.658,1.448,123768],[2.665,1.46,123785],[2.668,1.467,123785]]},{"w":0.045,"p":[[2.313,1.506,123977],[2.336,1.488,124035],[2.359,1.488,124051],[2.375,1.487,124051],[2.39,1.484,124068],[2.409,1.481,124068],[2.43,1.479,124085],[2.449,1.475,124085],[2.469,1.473,124101],[2.489,1.472,124101],[2.508,1.469,124118],[2.526,1.467,124118],[2.545,1.466,124135],[2.56,1.463,124135],[2.576,1.462,124151],[2.591,1.461,124151],[2.605,1.46,124168],[2.621,1.459,124168],[2.634,1.458,124184],[2.648,1.456,124184],[2.661,1.455,124201],[2.674,1.454,124201],[2.694,1.452,124218],[2.681,1.45,124284],[2.658,1.453,124301],[2.639,1.458,124317],[2.615,1.461,124317],[2.588,1.467,124334],[2.557,1.472,124334],[2.522,1.475,124351],[2.489,1.479,124351],[2.454,1.482,124367],[2.421,1.485,124367],[2.39,1.487,124384],[2.364,1.488,124384],[2.345,1.49,124401],[2.332,1.49,124401],[2.326,1.5,124501],[2.344,1.5,124534],[2.357,1.5,124550],[2.375,1.5,124550],[2.395,1.5,124567],[2.418,1.498,124567],[2.44,1.494,124584],[2.464,1.49,124584],[2.487,1.485,124600],[2.509,1.479,124600],[2.532,1.474,124617],[2.553,1.471,124617],[2.574,1.466,124634],[2.596,1.462,124634],[2.614,1.46,124650],[2.63,1.459,124650],[2.645,1.459,124667],[2.658,1.459,124684],[2.642,1.467,124734],[2.629,1.473,124750],[2.615,1.478,124767],[2.593,1.48,124784],[2.577,1.48,124800],[2.559,1.48,124800],[2.539,1.48,124817],[2.517,1.48,124817],[2.495,1.48,124833],[2.475,1.48,124833],[2.457,1.479,124850],[2.438,1.479,124850],[2.422,1.479,124867],[2.407,1.479,124867],[2.393,1.479,124883],[2.373,1.479,124900],[2.389,1.474,124967],[2.401,1.469,124983]]},{"w":0.045,"p":[[2.412,1.197,125407],[2.415,1.21,125499],[2.42,1.223,125516],[2.43,1.238,125516],[2.437,1.253,125532],[2.444,1.267,125532],[2.452,1.283,125549],[2.459,1.297,125549],[2.465,1.31,125566],[2.471,1.323,125566],[2.478,1.336,125582],[2.485,1.349,125582],[2.491,1.362,125599],[2.496,1.374,125599],[2.501,1.387,125616],[2.51,1.411,125632],[2.515,1.424,125632],[2.519,1.437,125649],[2.521,1.449,125649],[2.525,1.463,125666],[2.528,1.477,125666],[2.532,1.491,125682],[2.536,1.503,125682],[2.54,1.515,125699],[2.545,1.526,125699],[2.552,1.543,125716],[2.56,1.556,125732],[2.571,1.566,125765],[2.583,1.575,125782],[2.597,1.583,125815],[2.609,1.592,125848],[2.592,1.588,125915],[2.582,1.576,125915],[2.571,1.561,125932],[2.56,1.545,125932],[2.551,1.529,125948],[2.545,1.513,125948],[2.538,1.499,125966],[2.531,1.482,125966],[2.525,1.467,125982],[2.52,1.45,125982],[2.514,1.436,125998],[2.508,1.418,125998],[2.502,1.402,126015],[2.496,1.385,126015],[2.491,1.367,126031],[2.485,1.349,126031],[2.479,1.333,126048],[2.475,1.315,126048],[2.47,1.301,126065],[2.465,1.284,126065],[2.464,1.271,126082],[2.462,1.25,126098],[2.462,1.231,126115],[2.462,1.216,126131],[2.462,1.201,126148],[2.462,1.185,126165],[2.46,1.204,126248],[2.46,1.219,126265],[2.46,1.235,126265],[2.464,1.253,126281],[2.471,1.272,126281],[2.478,1.292,126298],[2.488,1.313,126298],[2.496,1.335,126315],[2.506,1.355,126315],[2.516,1.376,126331],[2.525,1.396,126331],[2.535,1.416,126348],[2.544,1.435,126348],[2.552,1.452,126364],[2.559,1.467,126364],[2.565,1.484,126381],[2.551,1.477,126431],[2.54,1.468,126448],[2.528,1.456,126448],[2.516,1.446,126464],[2.503,1.431,126464],[2.491,1.416,126481],[2.478,1.399,126481],[2.466,1.381,126497],[2.454,1.362,126497],[2.444,1.342,126514],[2.435,1.324,126514],[2.426,1.305,126531],[2.418,1.286,126531],[2.411,1.269,126547],[2.406,1.252,126547],[2.4,1.234,126564],[2.395,1.218,126564],[2.39,1.201,126581],[2.387,1.184,126581],[2.384,1.17,126597],[2.382,1.155,126597],[2.382,1.142,126614],[2.381,1.128,126614],[2.381,1.109,126631],[2.381,1.093,126647],[2.381,1.08,126664],[2.387,1.069,126730],[2.393,1.088,126780],[2.396,1.1,126797],[2.403,1.117,126797],[2.413,1.142,126814],[2.425,1.17,126814],[2.438,1.201,126830],[2.453,1.232,126830],[2.466,1.26,126847],[2.481,1.288,126847],[2.494,1.314,126864],[2.507,1.338,126864],[2.52,1.36,126880],[2.529,1.381,126880],[2.54,1.402,126897],[2.548,1.419,126897],[2.557,1.437,126914],[2.564,1.453,126914],[2.57,1.468,126930],[2.574,1.482,126930],[2.578,1.497,126947],[2.582,1.509,126947],[2.586,1.52,126963],[2.593,1.539,126980],[2.603,1.557,126997],[2.61,1.576,127013],[2.62,1.594,127030],[2.628,1.611,127053],[2.634,1.625,127064],[2.642,1.638,127080],[2.654,1.649,127097],[2.635,1.648,127230],[2.62,1.638,127247],[2.609,1.631,127263],[2.597,1.619,127263],[2.583,1.606,127280],[2.569,1.589,127280],[2.552,1.572,127296],[2.536,1.555,127296],[2.522,1.539,127313],[2.512,1.528,127313],[2.501,1.517,127330],[2.489,1.504,127346],[2.476,1.503,127479],[2.471,1.509,127512]]},{"w":0.045,"p":[[2.637,1.611,128021],[2.59,1.625,128146],[2.577,1.625,128178],[2.554,1.625,128195],[2.529,1.625,128212],[2.515,1.624,128228],[2.503,1.62,128228],[2.485,1.614,128245],[2.474,1.611,128278],[2.487,1.611,128378],[2.507,1.611,128395],[2.521,1.612,128395],[2.536,1.617,128411],[2.552,1.625,128411],[2.566,1.633,128428],[2.578,1.639,128428],[2.589,1.645,128445],[2.603,1.657,128461],[2.59,1.665,128561],[2.572,1.665,128578],[2.553,1.662,128594],[2.531,1.652,128611],[2.52,1.646,128628],[2.5,1.638,128644],[2.485,1.632,128661],[2.495,1.623,128761],[2.506,1.62,128761]]},{"w":0.045,"p":[[2.268,1.696,129236],[2.249,1.716,129293],[2.266,1.736,129310],[2.275,1.745,129327],[2.288,1.753,129327],[2.3,1.763,129343],[2.313,1.771,129343],[2.327,1.777,129360],[2.342,1.783,129360],[2.356,1.789,129376],[2.371,1.795,129376],[2.387,1.8,129393],[2.402,1.804,129393],[2.418,1.809,129410],[2.433,1.814,129410],[2.449,1.819,129426],[2.464,1.823,129426],[2.477,1.828,129443],[2.493,1.832,129443],[2.506,1.835,129460],[2.52,1.839,129460],[2.532,1.842,129476],[2.545,1.844,129476],[2.565,1.845,129493],[2.582,1.845,129510],[2.595,1.845,129526],[2.608,1.845,129543],[2.623,1.845,129560],[2.637,1.845,129576],[2.654,1.845,129593],[2.668,1.845,129609],[2.685,1.845,129643],[2.699,1.845,129676],[2.713,1.845,129709],[2.728,1.836,129742],[2.738,1.827,129759],[2.748,1.817,129792],[2.762,1.81,129809],[2.778,1.803,129842],[2.791,1.8,129859],[2.779,1.795,129959],[2.766,1.8,129976],[2.753,1.804,129992],[2.741,1.812,130009],[2.73,1.819,130025],[2.717,1.826,130042],[2.7,1.832,130059],[2.678,1.838,130075],[2.662,1.84,130092],[2.647,1.841,130092],[2.63,1.842,130109],[2.611,1.842,130109],[2.593,1.842,130125],[2.574,1.842,130125],[2.555,1.842,130142],[2.538,1.842,130142],[2.52,1.842,130159],[2.501,1.842,130159],[2.483,1.842,130175],[2.465,1.842,130175],[2.446,1.842,130192],[2.43,1.842,130192],[2.411,1.841,130208],[2.393,1.841,130208],[2.376,1.84,130225],[2.359,1.84,130225],[2.344,1.839,130242],[2.327,1.836,130242],[2.314,1.833,130258],[2.301,1.829,130258],[2.292,1.821,130275],[2.283,1.81,130275],[2.279,1.797,130292],[2.277,1.784,130292],[2.277,1.76,130308],[2.277,1.739,130325],[2.28,1.721,130342],[2.282,1.708,130375],[2.282,1.722,130442],[2.282,1.739,130458],[2.282,1.753,130475],[2.294,1.771,130491],[2.304,1.781,130508],[2.315,1.791,130508],[2.33,1.801,130525],[2.345,1.809,130525],[2.361,1.819,130541],[2.38,1.826,130541],[2.397,1.831,130558],[2.418,1.834,130558],[2.438,1.838,130575],[2.459,1.84,130575],[2.481,1.842,130591],[2.503,1.844,130591],[2.525,1.844,130608],[2.546,1.844,130608],[2.566,1.844,130625],[2.585,1.844,130625],[2.603,1.844,130641],[2.621,1.844,130641],[2.636,1.844,130658],[2.653,1.844,130658],[2.666,1.844,130674],[2.679,1.844,130674],[2.7,1.844,130691],[2.721,1.845,130708],[2.737,1.847,130724],[2.753,1.847,130741],[2.768,1.847,130758],[2.784,1.846,130774],[2.797,1.835,130791],[2.809,1.827,130808],[2.817,1.817,130824],[2.818,1.804,130874],[2.803,1.802,130891],[2.785,1.802,130924],[2.772,1.802,130941],[2.76,1.806,130957],[2.747,1.815,130974],[2.736,1.826,130991],[2.724,1.836,131007],[2.71,1.846,131024],[2.69,1.855,131040],[2.664,1.861,131057],[2.648,1.865,131057],[2.63,1.869,131074],[2.61,1.871,131074],[2.59,1.872,131090],[2.569,1.874,131090],[2.547,1.876,131107],[2.527,1.877,131107],[2.507,1.877,131124],[2.487,1.877,131124],[2.466,1.877,131140],[2.447,1.877,131140],[2.431,1.877,131157],[2.413,1.877,131157],[2.397,1.873,131174],[2.382,1.867,131174],[2.368,1.86,131190],[2.355,1.853,131190],[2.342,1.846,131207],[2.329,1.838,131207],[2.317,1.831,131224],[2.306,1.825,131224],[2.295,1.816,131240],[2.285,1.808,131240],[2.268,1.79,131257],[2.257,1.771,131274],[2.256,1.751,131290],[2.256,1.736,131307],[2.266,1.721,131323],[2.277,1.712,131340],[2.286,1.701,131357],[2.293,1.687,131390],[2.295,1.675,131423],[2.294,1.689,131473],[2.294,1.708,131490],[2.3,1.727,131506],[2.311,1.738,131523],[2.325,1.749,131523],[2.339,1.76,131540],[2.355,1.771,131540],[2.373,1.781,131556],[2.389,1.79,131556],[2.408,1.798,131574],[2.426,1.804,131574],[2.444,1.812,131590],[2.463,1.817,131590],[2.481,1.822,131606],[2.498,1.827,131606],[2.517,1.831,131623],[2.535,1.833,131623],[2.553,1.835,131640],[2.571,1.839,131640],[2.589,1.841,131656],[2.607,1.844,131656],[2.626,1.846,131673],[2.641,1.848,131673],[2.658,1.851,131689],[2.673,1.852,131689],[2.689,1.854,131706],[2.703,1.855,131706],[2.716,1.857,131723],[2.74,1.857,131739],[2.757,1.857,131756],[2.77,1.857,131773],[2.785,1.847,131789],[2.798,1.834,131806],[2.81,1.822,131823],[2.819,1.81,131839],[2.824,1.798,131856],[2.812,1.789,131922],[2.794,1.789,131956],[2.78,1.79,131972],[2.765,1.797,131989],[2.748,1.803,132006],[2.731,1.809,132022],[2.712,1.815,132039],[2.7,1.817,132039],[2.687,1.82,132056],[2.674,1.821,132056],[2.659,1.822,132072],[2.643,1.823,132072],[2.628,1.823,132089],[2.609,1.823,132089],[2.591,1.823,132106],[2.572,1.823,132106],[2.553,1.823,132122],[2.534,1.823,132122],[2.515,1.823,132139],[2.496,1.823,132139],[2.479,1.823,132155],[2.464,1.822,132155],[2.447,1.82,132172],[2.432,1.817,132172],[2.418,1.815,132189],[2.405,1.812,132189],[2.39,1.808,132205],[2.377,1.804,132205],[2.364,1.801,132222],[2.351,1.796,132222],[2.338,1.79,132239],[2.314,1.779,132255],[2.301,1.775,132255],[2.291,1.769,132272],[2.277,1.763,132272],[2.257,1.752,132289],[2.244,1.746,132305],[2.256,1.741,132405],[2.272,1.756,132438],[2.277,1.769,132455],[2.286,1.784,132455],[2.296,1.803,132472],[2.307,1.82,132472],[2.319,1.836,132488],[2.331,1.852,132488],[2.344,1.864,132505],[2.357,1.876,132505],[2.37,1.885,132522],[2.382,1.891,132522],[2.395,1.896,132538],[2.408,1.899,132538],[2.421,1.901,132555],[2.434,1.902,132555],[2.447,1.902,132571],[2.46,1.902,132571],[2.474,1.902,132588],[2.489,1.902,132588],[2.504,1.902,132605],[2.52,1.902,132605],[2.534,1.902,132622],[2.547,1.902,132622],[2.561,1.902,132638],[2.574,1.902,132638],[2.588,1.903,132655],[2.601,1.904,132655],[2.623,1.905,132671],[2.645,1.907,132688],[2.662,1.907,132705],[2.679,1.907,132721],[2.692,1.905,132738],[2.706,1.896,132755],[2.719,1.884,132771],[2.734,1.867,132788],[2.747,1.851,132805],[2.761,1.832,132821],[2.774,1.816,132838],[2.787,1.803,132854],[2.795,1.794,132871],[2.782,1.795,132971],[2.77,1.802,132988],[2.757,1.81,133021],[2.744,1.819,133054],[2.734,1.828,133071],[2.715,1.836,133087],[2.691,1.846,133104],[2.677,1.85,133104],[2.659,1.852,133121],[2.641,1.853,133121],[2.622,1.853,133137],[2.601,1.853,133137],[2.579,1.853,133154],[2.559,1.853,133154],[2.54,1.853,133171],[2.522,1.851,133171],[2.506,1.846,133187],[2.489,1.841,133187],[2.472,1.836,133204],[2.458,1.832,133204],[2.441,1.827,133221],[2.427,1.822,133221],[2.412,1.816,133237],[2.397,1.809,133237],[2.382,1.803,133254],[2.37,1.796,133254],[2.358,1.788,133271],[2.343,1.775,133287],[2.336,1.764,133304],[2.331,1.751,133320],[2.327,1.738,133354],[2.323,1.722,133387],[2.317,1.712,133404],[2.31,1.699,133420],[2.308,1.697,133437]]}]};
+var T_WORDS=[T_REC.w], tPick=0, T_TARGET=T_REC.t;
+var T_PEN_SEC=4000;   // 書き足し全体を何ミリ秒に縮めるか（調整用）
+var T_EV=(function(){ // 書いた順に、線・掛け線・注射を並べて、時間を詰める
+  var evs=[], tot=0, t=700;
+  T_REC.strokes.forEach(function(st){ var a=st.p[0][2], b=st.p[st.p.length-1][2]; tot+=b-a; evs.push({type:"s",st:st,t0:a,t1:b}); });
+  if(T_REC.guide) evs.push({type:"g",t0:T_REC.guide.t});
+  if(T_REC.suck) evs.push({type:"k",t0:T_REC.suck.t});
+  evs.sort(function(x,y){return x.t0-y.t0;});
+  var speed=Math.max(1,tot/T_PEN_SEC);
+  evs.forEach(function(e){
+    e.at=t;
+    if(e.type==="s"){ e.speed=speed; e.dur=Math.max(30,(e.t1-e.t0)/speed); t+=e.dur+30; }
+    else if(e.type==="g"){ e.dur=400; t+=800; }
+    else { e.dur=1050; t+=1400; }
+  });
+  evs.end=t; return evs;
+})();
+var T_TRACE=T_EV.end+300, T_BANG_AT=T_TRACE+1100;
+var tcv=$("tcv"), tctx2=tcv.getContext("2d"), tLayer=document.createElement("canvas");
+var tRaf=0, tT0=0, tCell=100, tDpr=1, tShot=false;
+var tfx=$("fx").cloneNode(true); tfx.id="tfx"; tfx.className="fx"; $("tframe").appendChild(tfx);
+function c01(x){return Math.max(0,Math.min(1,x));}
+function titleSize(){
+  var avail=Math.min(window.innerWidth-52,440);
+  tCell=Math.floor(Math.min(avail/3,130)); tDpr=Math.min(window.devicePixelRatio||1,3);
+  [tcv,tLayer].forEach(function(c){c.width=Math.round(3*tCell*tDpr); c.height=Math.round(2*tCell*tDpr);});
+  tcv.style.width=(3*tCell)+"px"; tcv.style.height=(2*tCell)+"px";
+}
+function tXY(i){return {x:(i%3)*tCell,y:Math.floor(i/3)*tCell};}
+function tLabel(g,text,x,y,a){
+  if(a<=0) return;
+  g.save(); g.globalAlpha=a; g.font=Math.round(tCell*0.3)+"px "+FONT; g.textAlign="center"; g.textBaseline="middle";
+  var hw=g.measureText(text).width/2+6, hh=tCell*0.18;
+  x=Math.max(hw,Math.min(3*tCell-hw,x)); y=Math.max(hh,Math.min(2*tCell-hh,y));
+  g.lineJoin="round"; g.lineWidth=6; g.strokeStyle="#fdfefe"; g.strokeText(text,x,y); g.fillStyle="#d8322a"; g.fillText(text,x,y); g.restore();
+}
+function tStroke(g,e,ms){ // 収録した点を、元の書く速さの比率のまま早回しで描く
+  var P=e.st.p, c=tCell, local=e.t0+(ms-e.at)*e.speed, j;
+  g.lineWidth=Math.max(2,e.st.w*c);
+  if(P.length===1){ g.beginPath(); g.arc(P[0][0]*c,P[0][1]*c,e.st.w*c/2,0,Math.PI*2); g.fill(); return; }
+  g.beginPath(); g.moveTo(P[0][0]*c,P[0][1]*c);
+  for(j=1;j<P.length;j++){
+    if(P[j][2]<=local){ g.lineTo(P[j][0]*c,P[j][1]*c); continue; }
+    var span=P[j][2]-P[j-1][2], r=span>0?c01((local-P[j-1][2])/span):1;
+    g.lineTo((P[j-1][0]+(P[j][0]-P[j-1][0])*r)*c,(P[j-1][1]+(P[j][1]-P[j-1][1])*r)*c); break;
+  }
+  g.stroke();
+}
+function titleDraw(ms){
+  var g=tctx2, c=tCell, W=3*c, H=2*c, i, k, last=null, guideE=null, suckE=null;
+  T_EV.forEach(function(e){ if(e.type==="g") guideE=e; if(e.type==="k") suckE=e; });
+  // 元の書き間違い（注射で吸った所だけ灰色）
+  var L=tLayer.getContext("2d"); L.setTransform(tDpr,0,0,tDpr,0,0); L.clearRect(0,0,W,H);
+  L.fillStyle="#1c2226"; L.textAlign="center"; L.textBaseline="middle"; L.font=Math.round(c*0.78)+"px "+FONT;
+  var wc=chars(T_WORDS[tPick]); for(i=0;i<wc.length;i++){var o=tXY(i); L.fillText(wc[i],o.x+c/2,o.y+c*0.52);}
+  if(suckE&&(k=c01((ms-suckE.at-350)/700))>0){
+    L.save(); L.globalCompositeOperation="source-atop"; L.fillStyle="#b4bcc0";
+    L.beginPath(); L.arc(T_REC.suck.x*c,T_REC.suck.y*c,SUCK_R*c*k,0,Math.PI*2); L.fill(); L.restore();
+  }
+  g.setTransform(tDpr,0,0,tDpr,0,0); g.clearRect(0,0,W,H); g.drawImage(tLayer,0,0,W,H);
+  // 掛け線（収録した向きと間隔で、ザッ）
+  if(guideE&&(k=c01((ms-guideE.at)/guideE.dur))>0){
+    var gk=T_REC.guide.k, gap=T_REC.guide.gap*c, x;
+    g.save(); g.beginPath(); g.rect(0,0,(gk==="v")?W:W*k,(gk==="v")?H*k:H); g.clip();
+    g.strokeStyle=GUIDE_COLOR; g.lineWidth=Math.max(2,c*GUIDE_W); g.beginPath();
+    if(gk==="h") for(x=gap/2;x<H;x+=gap){g.moveTo(0,x);g.lineTo(W,x);}
+    if(gk==="v") for(x=gap/2;x<W;x+=gap){g.moveTo(x,0);g.lineTo(x,H);}
+    if(gk==="d1") for(x=0;x<W+H;x+=gap*Math.SQRT2){g.moveTo(x,0);g.lineTo(x-H,H);}
+    if(gk==="d2") for(x=-H;x<W;x+=gap*Math.SQRT2){g.moveTo(x,0);g.lineTo(x+H,H);}
+    g.stroke(); g.restore();
+  }
+  // 書き足し（本物の手書き）
+  g.strokeStyle="#1c2226"; g.fillStyle="#1c2226"; g.lineCap="round"; g.lineJoin="round";
+  T_EV.forEach(function(e){ if(e.type==="s"&&ms>=e.at){ tStroke(g,e,ms); last=e; } });
+  if(ms<T_TRACE){
+    if(last&&ms<last.at+last.dur+250){
+      var p0=last.st.p[0], ci=Math.floor(p0[1])*3+Math.floor(p0[0]), lo=tXY(Math.max(0,Math.min(5,ci)));
+      tLabel(g,"ガシガシ",Math.min(W-c*0.5,Math.max(c*0.5,lo.x+c*0.5)),lo.y+c*0.08,1);
+    }
+    if(guideE) tLabel(g,"ザッ",W-c*0.35,c*0.16,ms>guideE.at&&ms<guideE.at+800?1:0);
+  }
+  // 赤ペンでなぞる
+  var rk=c01((ms-T_TRACE)/1000);
+  if(rk>0&&ms<T_BANG_AT){
+    var tc=chars(T_TARGET), n=tc.length*rk;
+    g.font=Math.round(c*0.78)+"px "+FONT; g.textAlign="center"; g.textBaseline="middle"; g.lineJoin="round";
+    for(i=0;i<tc.length&&i<n;i++){
+      var to=tXY(i), part=c01(n-i);
+      g.save(); g.beginPath(); g.rect(to.x,to.y,c*part,c); g.clip();
+      g.lineWidth=7; g.strokeStyle="#fdfefe"; g.strokeText(tc[i],to.x+c/2,to.y+c*0.52); g.fillStyle="#d8322a"; g.fillText(tc[i],to.x+c/2,to.y+c*0.52);
+      g.restore();
+    }
+  }
+  // バーン
+  if(ms>=T_BANG_AT){
+    var bk=c01((ms-T_BANG_AT)/350), s=1+0.6*(1-bk)*(1-bk), cx=W/2, cy=H/2, fade=1-c01((ms-T_BANG_AT-350)/900);
+    g.save(); g.globalAlpha=0.65*bk; g.fillStyle="#fdfefe"; g.fillRect(0,0,W,H); g.restore();
+    if(fade>0){
+      g.save(); g.globalAlpha=fade; g.strokeStyle="#d8322a"; g.lineWidth=4; g.lineCap="round"; g.beginPath();
+      for(var a=0;a<16;a++){ var th=a/16*Math.PI*2, r1=c*0.95+bk*c*0.25, r2=r1+c*0.3;
+        g.moveTo(cx+Math.cos(th)*r1*1.5,cy+Math.sin(th)*r1); g.lineTo(cx+Math.cos(th)*r2*1.5,cy+Math.sin(th)*r2); }
+      g.stroke(); g.restore();
+    }
+    var fs=Math.round(Math.min(c*0.95,W*0.94/4));
+    g.save(); g.translate(cx,cy); g.scale(s,s); g.font=fs+"px "+FONT; g.textAlign="center"; g.textBaseline="middle"; g.lineJoin="round";
+    [["ごまかし",-fs*0.55],["書き！",fs*0.6]].forEach(function(l){
+      g.lineWidth=9; g.strokeStyle="#fdfefe"; g.strokeText(l[0],0,l[1]); g.fillStyle="#d8322a"; g.fillText(l[0],0,l[1]);
+    });
+    g.restore();
+  }
+  return T_BANG_AT+400;
+}
+function tFx(){ // 注射器の演出（ゲーム本編と同じもの）を、収録した位置に出す
+  var x=T_REC.suck.x*tCell, y=T_REC.suck.y*tCell, cr=tcv.getBoundingClientRect(), fr=$("tframe").getBoundingClientRect();
+  tfx.style.left=(cr.left-fr.left+x)+"px"; tfx.style.top=(cr.top-fr.top+y)+"px";
+  tfx.className="fx"; void tfx.offsetWidth; tfx.className="fx go"+(x>1.5*tCell?" flip":"");
+  setTimeout(function(){tfx.className="fx";},1500);
+}
+function tSoundsReset(){ tShot=false; tBang=false; T_EV.forEach(function(e){ e.snd=false; }); }
+var tBang=false;
+function titleLoop(now){
+  var ms=now-tT0, suckE=null;
+  T_EV.forEach(function(e){
+    if(e.type==="k") suckE=e;
+    if(!REDUCED&&!e.snd&&e.type!=="k"&&ms>=e.at){ e.snd=true; if(e.type==="s") sfx.scrub(); else sfx.zat(); } // ガシガシ・ザッ
+  });
+  if(!REDUCED&&suckE&&!tShot&&ms>=suckE.at){ tShot=true; tFx(); sfx.chu(); }                              // ちゅ〜
+  if(!REDUCED&&!tBang&&ms>=T_BANG_AT){ tBang=true; sfx.stamp(); }                                          // バーン
+  var end=titleDraw(REDUCED?1e9:ms);
+  if(!REDUCED&&ms>end+2600){ tT0=now; tSoundsReset(); } // 決めのタイトルを少し見せて、最初から繰り返す
+  tRaf=requestAnimationFrame(titleLoop);
+}
+function showTitle(){ titleSize(); $("bDailyT").textContent="今日のお題 #"+dayNo(jstDate()); $("title").hidden=false; tT0=performance.now(); tSoundsReset(); tRaf=requestAnimationFrame(titleLoop);
+  $("bSound").hidden=!!(actx&&actx.state==="running"&&!muted); } // まだ音が出せない（一度もタップしていない）ときだけ案内する
+// スマホは最初のタップまで音が出せないので、タイトルのボードをタップしたら音つきで最初から流し直す
+function titleWithSound(){
+  initAudio(); if(muted){ muted=false; try{ localStorage.setItem(SFX_KEY,"0"); }catch(e){} setMuteBtn(); bgmStart(); }
+  $("bSound").hidden=true; tT0=performance.now(); tSoundsReset();
+}
+$("tframe").addEventListener("click",titleWithSound);
+$("bSound").addEventListener("click",titleWithSound);
+$("bModeM").addEventListener("click",function(){ closeMenu(); S.daily=null; S.custom=null; $("result").hidden=true; window.scrollTo({top:0,behavior:"auto"}); first(); });
+$("bDailyT").addEventListener("click",function(){ closeMenu(); $("result").hidden=true; window.scrollTo({top:0,behavior:"auto"}); startDaily(); });
+$("bModeC").addEventListener("click",openPicker);
+$("bHelpT").addEventListener("click",function(){ closeMenu(); $("result").hidden=true; startTutorial(); });
+$("bTBack").addEventListener("click",closeMenu);
+window.addEventListener("resize",function(){ if(!$("title").hidden) titleSize(); });
+function boot(){ var lp=linkPair(); if(lp) startCustom(lp[0],lp[1]); else showTitle(); }
+ready.then(boot,boot);
+})();
+</script>
+</body>
+</html>
