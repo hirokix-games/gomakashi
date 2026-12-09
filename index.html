@@ -132,6 +132,10 @@ header button{padding:4px 12px;min-height:36px;font-size:13px;flex:0 0 auto}
 .title[hidden]{display:none}
 .tmenu{display:grid;gap:10px;width:min(100%,320px)}
 .tmenu button{min-height:48px;font-size:17px;margin-left:0}
+.trow{display:flex;gap:8px}
+.trow button{flex:1 1 auto}
+#pastSel{flex:0 0 auto;width:118px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--board);
+  border:2px solid var(--ink);border-radius:999px;padding:0 12px;min-height:48px;-webkit-appearance:none;appearance:none;text-align:center}
 .tmenu .sub{min-height:38px;font-size:14px}
 .tmenu button[hidden]{display:none}
 .sheet{position:fixed;inset:0;z-index:35;background:var(--wall);display:flex;flex-direction:column;justify-content:center;align-items:center;
@@ -297,7 +301,10 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:40px
   <p class="tcap">部長の書き間違いを、書き足してごまかせ。</p>
   <div class="tmenu">
     <button id="bModeM" class="primary">無茶振りモード</button>
-    <button id="bDailyT">今日のお題</button>
+    <div class="trow">
+      <button id="bDailyT">今日のお題</button>
+      <select id="pastSel" aria-label="過去の今日のお題を選ぶ"><option value="">過去のお題 ▾</option></select>
+    </div>
     <button id="bModeC">お題指定モード</button>
     <button id="bHelpT" class="sub">あそびかた</button>
     <button id="bBgm" class="sub">BGM：オン</button>
@@ -1178,8 +1185,9 @@ function seeded(str){ // 同じ日付なら同じ並びの乱数
 function dailyKey(d){ return "gomakashi-daily-"+d; }
 function loadDaily(d){ try{ var v=localStorage.getItem(dailyKey(d)); return v?JSON.parse(v):null; }catch(e){ return null; } }
 function saveDaily(d,v){ try{ localStorage.setItem(dailyKey(d),JSON.stringify(v)); }catch(e){} }
-function startDaily(){
-  S.custom=null; S.daily={d:jstDate()}; S.daily.n=dayNo(S.daily.d);
+function dayDate(n){ return new Date(Date.parse(DAILY_START+"T00:00:00Z")+(n-1)*864e5).toISOString().slice(0,10); }
+function startDaily(d){ // d を渡すと、その日の「今日のお題」（過去の分も1日1回）
+  S.custom=null; S.daily={d:d||jstDate()}; S.daily.n=dayNo(S.daily.d);
   tut=-1; $("coach").hidden=true; clearHl(); newRound();
 }
 function snapshot(ex){ // 今日のお題の結果を、書いた線ごと保存（リプレイと作品画像を作り直せるように）
@@ -1466,7 +1474,17 @@ function titleLoop(now){
   if(!REDUCED&&ms>end+2600){ tT0=now; tSoundsReset(); } // 決めのタイトルを少し見せて、最初から繰り返す
   tRaf=requestAnimationFrame(titleLoop);
 }
-function showTitle(){ titleSize(); $("bDailyT").textContent="今日のお題 #"+dayNo(jstDate()); $("title").hidden=false; tT0=performance.now(); tSoundsReset(); tRaf=requestAnimationFrame(titleLoop);
+function fillPast(){ // 過去の今日のお題をプルダウンに並べる（新しい順・挑戦済みには印）
+  var sel=$("pastSel"), today=dayNo(jstDate()), wd="日月火水木金土";
+  while(sel.options.length>1) sel.remove(1);
+  for(var n=today-1;n>=1;n--){
+    var d=dayDate(n), o=document.createElement("option"), dt=new Date(d+"T00:00:00Z");
+    o.value=d; o.textContent="#"+n+"　"+(dt.getUTCMonth()+1)+"/"+dt.getUTCDate()+"（"+wd[dt.getUTCDay()]+"）"+(loadDaily(d)?"　済":"");
+    sel.appendChild(o);
+  }
+  sel.disabled=today<=1; sel.value="";
+}
+function showTitle(){ titleSize(); $("bDailyT").textContent="今日のお題 #"+dayNo(jstDate()); fillPast(); $("title").hidden=false; tT0=performance.now(); tSoundsReset(); tRaf=requestAnimationFrame(titleLoop);
   $("bSound").hidden=!!(actx&&actx.state==="running"&&!muted); } // まだ音が出せない（一度もタップしていない）ときだけ案内する
 // スマホは最初のタップまで音が出せないので、タイトルのボードをタップしたら音つきで最初から流し直す
 function titleWithSound(){
@@ -1477,6 +1495,10 @@ $("tframe").addEventListener("click",titleWithSound);
 $("bSound").addEventListener("click",titleWithSound);
 $("bModeM").addEventListener("click",function(){ closeMenu(); S.daily=null; S.custom=null; $("result").hidden=true; window.scrollTo({top:0,behavior:"auto"}); first(); });
 $("bDailyT").addEventListener("click",function(){ closeMenu(); $("result").hidden=true; window.scrollTo({top:0,behavior:"auto"}); startDaily(); });
+$("pastSel").addEventListener("change",function(){
+  var d=this.value; if(!d) return;
+  closeMenu(); $("result").hidden=true; window.scrollTo({top:0,behavior:"auto"}); startDaily(d);
+});
 $("bModeC").addEventListener("click",openPicker);
 $("bHelpT").addEventListener("click",function(){ closeMenu(); $("result").hidden=true; startTutorial(); });
 $("bTBack").addEventListener("click",closeMenu);
