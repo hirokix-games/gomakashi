@@ -745,6 +745,11 @@ $("coachSkip").addEventListener("click",function(){
 function startTutorial(){
   tut=0; S.daily=null; S.custom=null; $("coach").hidden=true; window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"}); newRound();
 }
+/* ---- あそばれた回数を、カウンターに1回送る（失敗してもゲームには影響しない） ---- */
+function countPlay(){
+  if(location.hostname!=="hirokix-games.github.io") return; // 公開ページ以外（試作など）では数えない
+  try{ fetch("https://counter.hirokix-games.workers.dev/play?game=gomakashi",{method:"POST",keepalive:true}).catch(function(){}); }catch(e){}
+}
 function newRound(){
   var e;
   if(tut>=0) e=evaluate(TUT[tut].w,TUT[tut].t)||{w:TUT[tut].w,t:TUT[tut].t,stars:1};
@@ -781,6 +786,7 @@ function newRound(){
     lockUI(false); render();
     S.recT0=performance.now();
     if(tut>=0) coach(TUT[tut].msg,TUT[tut].target);
+    if(tut<1&&!(S.daily&&loadDaily(S.daily.d))) countPlay(); // チュートリアルは最初の1問だけ、済んだ「今日のお題」は数えない
     if(S.daily){ var saved=loadDaily(S.daily.d); if(saved) restoreDaily(saved); }
   });
 }
